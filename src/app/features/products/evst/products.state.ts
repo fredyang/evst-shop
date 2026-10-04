@@ -1,0 +1,175 @@
+import { state, view } from '@evst/store';
+import {
+  Product,
+  ProductCategory,
+  ProductSortOption,
+} from '../../../core/models/product.model';
+import {
+  fromProductDetails,
+  fromProductsApi,
+  fromProductsPage,
+} from './products.events';
+
+interface ProductsState {
+  items: Product[];
+  loading: boolean;
+  error: string | null;
+  selectedId: string | null;
+  selectedCategory: ProductCategory;
+  sortOption: ProductSortOption;
+  searchQuery: string;
+  maxPrice: number;
+  badgeFilter: 'all' | 'sale' | 'new' | 'inStock';
+}
+
+const initialState: ProductsState = {
+  items: [],
+  loading: false,
+  error: null,
+  selectedId: null,
+  selectedCategory: 'All',
+  sortOption: 'featured',
+  searchQuery: '',
+  maxPrice: 300,
+  badgeFilter: 'all',
+};
+
+export const productsState = state('products', initialState)
+  .withViews(
+    ({
+      items,
+      selectedId,
+      selectedCategory,
+      sortOption,
+      searchQuery,
+      maxPrice,
+      badgeFilter,
+    }) => ({
+      selectedProduct: view(items, selectedId, (all, id) =>
+        id ? all.find((p) => p.id === id) ?? null : null,
+      ),
+
+      filteredProducts: view(
+        items,
+        selectedCategory,
+        sortOption,
+        searchQuery,
+        maxPrice,
+        badgeFilter,
+        (all, category, sort, query, maxP, badge) => {
+          let result = [...all];
+
+          // 1. Filter Category
+          if (category !== 'All') {
+            result = result.filter((p) => p.category === category);
+          }
+
+          // 2. Filter Search Query
+          if (query.trim()) {
+            const q = query.toLowerCase().trim();
+            result = result.filter(
+              (p) =>
+                p.name.toLowerCase().includes(q) ||
+                p.tagline.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q) ||
+                p.tags.some((t) => t.toLowerCase().includes(q)),
+            );
+          }
+
+          // 3. Filter Price
+          result = result.filter((p) => p.price <= maxP);
+
+          // 4. Filter Badges
+          if (badge === 'sale') {
+            result = result.filter(
+              (p) => p.originalPrice && p.originalPrice > p.price,
+            );
+          } else if (badge === 'new') {
+            result = result.filter((p) => p.isNew);
+          } else if (badge === 'inStock') {
+            result = result.filter((p) => p.stock > 0);
+          }
+
+          // 5. Sort
+          switch (sort) {
+            case 'price-asc':
+              result.sort((a, b) => a.price - b.price);
+              break;
+            case 'price-desc':
+              result.sort((a, b) => b.price - a.price);
+              break;
+            case 'rating':
+              result.sort((a, b) => b.rating - a.rating);
+              break;
+            case 'popularity':
+              result.sort((a, b) => b.reviewCount - a.reviewCount);
+              break;
+            case 'featured':
+            default:
+              // keep standard curated order
+              break;
+          }
+
+          return result;
+        },
+      ),
+
+      categoriesList: view(items, () => [
+        'All',
+        'Electronics',
+        'Fashion',
+        'Home & Living',
+        'Wellness & Outdoor',
+      ] as ProductCategory[]),
+
+      featuredProducts: view(items, (all) =>
+        all.filter((p) => p.isBestSeller || p.isNew).slice(0, 4),
+      ),
+    }),
+  )
+  .on(fromProductsPage.enter, (current) => ({
+    ...current,
+    loading: current.items.length === 0,
+    error: null,
+  }))
+  .on(fromProductsApi.loadedSuccess, (current, { products }) => ({
+    ...current,
+    items: products,
+    loading: false,
+    error: null,
+  }))
+  .on(fromProductsApi.loadedFailure, (current, { errorMsg }) => ({
+    ...current,
+    loading: false,
+    error: errorMsg,
+  }))
+  .on(fromProductsPage.categorySelected, (current, { category }) => ({
+    ...current,
+    selectedCategory: category,
+  }))
+  .on(fromProductsPage.sortOptionChanged, (current, { sortOption }) => ({
+    ...current,
+    sortOption,
+  }))
+  .on(fromProductsPage.searchQueryChanged, (current, { query }) => ({
+    ...current,
+    searchQuery: query,
+  }))
+  .on(fromProductsPage.priceRangeChanged, (current, { maxPrice }) => ({
+    ...current,
+    maxPrice,
+  }))
+  .on(fromProductsPage.badgeFilterToggled, (current, { filter }) => ({
+    ...current,
+    badgeFilter: filter,
+  }))
+  .on(fromProductDetails.selectProduct, (current, { id }) => ({
+    ...current,
+    selectedId: id,
+  }))
+  .on(fromProductDetails.clearSelectedProduct, (current) => ({
+    ...current,
+    selectedId: null,
+  }));
+
+export const productsViews = productsState.views;
