@@ -1,4 +1,4 @@
-import { state, view } from '@evst/store';
+import { state } from '@evst/store';
 import {
   Order,
   PaymentDetails,
@@ -52,32 +52,6 @@ const initialState: CheckoutState = {
 };
 
 export const checkoutState = state('checkout', initialState)
-  .withViews(({ shippingAddress, payment, currentStep }) => ({
-    isShippingValid: view(
-      shippingAddress,
-      (addr) =>
-        Boolean(
-          addr.fullName.trim() &&
-            addr.email.trim() &&
-            addr.street.trim() &&
-            addr.city.trim() &&
-            addr.zipCode.trim(),
-        ),
-    ),
-    isPaymentValid: view(
-      payment,
-      (pay) =>
-        Boolean(
-          pay.cardNumber.trim().length >= 4 &&
-            pay.cardHolder.trim() &&
-            pay.cvv.trim().length >= 3,
-        ),
-    ),
-    canProceedToPayment: view(
-      shippingAddress,
-      (addr) => Boolean(addr.fullName && addr.email && addr.street && addr.city),
-    ),
-  }))
   .on(fromCheckoutPage.enter, (current) => ({
     ...current,
     currentStep: 1,

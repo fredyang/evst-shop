@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { productsViews } from '../../evst/products.state';
-import { fromProductsPage } from '../../evst/products.events';
+import { fromProductFilter } from '../../evst/products.events';
 import {
   ProductCategory,
   ProductSortOption,
@@ -170,17 +170,17 @@ export class ProductFilterComponent {
   readonly badgeFilter = productsViews.badgeFilter.signal();
 
   setBadgeFilter(filter: 'all' | 'sale' | 'new' | 'inStock'): void {
-    fromProductsPage.badgeFilterToggled.publish({ filter });
+    fromProductFilter.badgeFilterSelected.publish({ filter });
   }
 
   onSortChange(event: Event): void {
     const sortOption = (event.target as HTMLSelectElement)
       .value as ProductSortOption;
-    fromProductsPage.sortOptionChanged.publish({ sortOption });
+    fromProductFilter.sortOptionSelected.publish({ sortOption });
   }
 
   onPriceChange(event: Event): void {
     const maxPrice = Number((event.target as HTMLInputElement).value);
-    fromProductsPage.priceRangeChanged.publish({ maxPrice });
+    fromProductFilter.priceRangeChanged.publish({ maxPrice });
   }
 }

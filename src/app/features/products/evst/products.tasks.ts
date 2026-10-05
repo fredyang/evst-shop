@@ -3,11 +3,12 @@ import { tasks } from '@evst/store';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { ProductsDataService } from '../../../core/services/products-data.service';
-import { fromProductsApi, fromProductsPage } from './products.events';
+import { fromCatalogPage, fromProductsApi } from './products.events';
 
 export const productsTasks = tasks((on) => ({
   loadProducts: on(
-    fromProductsPage.enter,
+    fromCatalogPage.entered,
+    fromCatalogPage.loadRetried,
     (pipe, service = inject(ProductsDataService)) =>
       pipe(
         switchMap(() =>

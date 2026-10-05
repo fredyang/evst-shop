@@ -1,11 +1,16 @@
 import { emptyProps, props } from '@ngrx/store';
 import { events } from '@evst/store';
 import { ToastType } from '../../../core/models/toast.model';
+import { ProductCategory } from '../../../core/models/product.model';
 
 export const fromNavbar = events('Navbar', {
   toggleMobileMenu: emptyProps(),
   openCartDrawer: emptyProps(),
   openWishlistDrawer: emptyProps(),
+  categorySelected: props<{ category: ProductCategory }>(),
+  searchQueryChanged: props<{ query: string }>(),
+  searchCleared: emptyProps(),
+  homeSelected: emptyProps(),
 });
 
 export const fromToast = events('Toast', {
@@ -14,11 +19,9 @@ export const fromToast = events('Toast', {
 
 export const fromNotification = events('Notification', {
   show: props<{ id: string; message: string; toastType?: ToastType; duration?: number }>(),
-  dismissRequested: props<{ id: string }>(),
 });
 
 export const fromDrawer = events('Drawer', {
-  closeAll: emptyProps(),
   closeCart: emptyProps(),
   closeWishlist: emptyProps(),
 });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { wishlistState } from './wishlist.state';
-import { fromWishlist } from './wishlist.events';
+import { fromWishlistDrawer } from './wishlist.events';
+import { fromProductCard } from '../../products/evst/product-interaction.events';
 import { Product } from '../../../core/models/product.model';
 
 const mockProduct: Product = {
@@ -27,7 +28,7 @@ describe('Wishlist State (EVST)', () => {
     // Toggle in
     s = wishlistState.reducer(
       s,
-      fromWishlist.toggleItem({ product: mockProduct }),
+      fromProductCard.wishlistToggled({ product: mockProduct }),
     );
     expect(s.items.length).toBe(1);
     expect(s.items[0].id).toBe('w-1');
@@ -35,7 +36,7 @@ describe('Wishlist State (EVST)', () => {
     // Toggle out
     s = wishlistState.reducer(
       s,
-      fromWishlist.toggleItem({ product: mockProduct }),
+      fromProductCard.wishlistToggled({ product: mockProduct }),
     );
     expect(s.items.length).toBe(0);
   });
@@ -43,21 +44,21 @@ describe('Wishlist State (EVST)', () => {
   it('should remove item and clear wishlist', () => {
     let s = wishlistState.reducer(
       undefined,
-      fromWishlist.toggleItem({ product: mockProduct }),
+      fromProductCard.wishlistToggled({ product: mockProduct }),
     );
     expect(s.items.length).toBe(1);
 
     s = wishlistState.reducer(
       s,
-      fromWishlist.removeItem({ productId: 'w-1' }),
+      fromWishlistDrawer.itemRemoved({ productId: 'w-1' }),
     );
     expect(s.items.length).toBe(0);
 
     s = wishlistState.reducer(
       s,
-      fromWishlist.toggleItem({ product: mockProduct }),
+      fromProductCard.wishlistToggled({ product: mockProduct }),
     );
-    s = wishlistState.reducer(s, fromWishlist.clear());
+    s = wishlistState.reducer(s, fromWishlistDrawer.cleared());
     expect(s.items.length).toBe(0);
   });
 });

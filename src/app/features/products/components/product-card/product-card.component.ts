@@ -1,10 +1,8 @@
 import { Component, Input, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../../../core/models/product.model';
-import { fromProductCard } from '../../../cart/evst/cart.events';
-import { fromWishlist } from '../../../wishlist/evst/wishlist.events';
+import { fromProductCard } from '../../evst/product-interaction.events';
 import { wishlistViews } from '../../../wishlist/evst/wishlist.state';
-import { fromProductDetails } from '../../evst/products.events';
 
 @Component({
   selector: 'app-product-card',
@@ -304,10 +302,10 @@ export class ProductCardComponent {
 
   toggleWishlist(event: Event): void {
     event.stopPropagation();
-    fromWishlist.toggleItem.publish({ product: this.product });
+    fromProductCard.wishlistToggled.publish({ product: this.product });
   }
 
   viewDetails(): void {
-    fromProductDetails.selectProduct.publish({ id: this.product.id });
+    fromProductCard.detailsRequested.publish({ id: this.product.id });
   }
 }

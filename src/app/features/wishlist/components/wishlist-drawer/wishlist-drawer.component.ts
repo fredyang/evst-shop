@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { wishlistViews } from '../../evst/wishlist.state';
-import { fromWishlist } from '../../evst/wishlist.events';
+import { fromWishlistDrawer } from '../../evst/wishlist.events';
 import { uiViews } from '../../../ui/evst/ui.state';
 import { fromDrawer } from '../../../ui/evst/ui.events';
 import { Product } from '../../../../core/models/product.model';
@@ -267,14 +267,14 @@ export class WishlistDrawerComponent {
   }
 
   removeItem(productId: string): void {
-    fromWishlist.removeItem.publish({ productId });
+    fromWishlistDrawer.itemRemoved.publish({ productId });
   }
 
   moveToCart(product: Product): void {
-    fromWishlist.moveToCart.publish({ product });
+    fromWishlistDrawer.itemMovedToCart.publish({ product, quantity: 1 });
   }
 
   clearWishlist(): void {
-    fromWishlist.clear.publish();
+    fromWishlistDrawer.cleared.publish();
   }
 }

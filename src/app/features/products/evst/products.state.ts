@@ -5,10 +5,12 @@ import {
   ProductSortOption,
 } from '../../../core/models/product.model';
 import {
-  fromProductDetails,
+  fromCatalogPage,
+  fromProductFilter,
   fromProductsApi,
-  fromProductsPage,
 } from './products.events';
+import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
+import { fromNavbar } from '../../ui/evst/ui.events';
 
 interface ProductsState {
   items: Product[];
@@ -114,20 +116,9 @@ export const productsState = state('products', initialState)
         },
       ),
 
-      categoriesList: view(items, () => [
-        'All',
-        'Electronics',
-        'Fashion',
-        'Home & Living',
-        'Wellness & Outdoor',
-      ] as ProductCategory[]),
-
-      featuredProducts: view(items, (all) =>
-        all.filter((p) => p.isBestSeller || p.isNew).slice(0, 4),
-      ),
     }),
   )
-  .on(fromProductsPage.enter, (current) => ({
+  .on(fromCatalogPage.entered, fromCatalogPage.loadRetried, (current) => ({
     ...current,
     loading: current.items.length === 0,
     error: null,
@@ -143,33 +134,41 @@ export const productsState = state('products', initialState)
     loading: false,
     error: errorMsg,
   }))
-  .on(fromProductsPage.categorySelected, (current, { category }) => ({
+  .on(fromNavbar.categorySelected, (current, { category }) => ({
     ...current,
     selectedCategory: category,
   }))
-  .on(fromProductsPage.sortOptionChanged, (current, { sortOption }) => ({
+  .on(fromProductFilter.sortOptionSelected, (current, { sortOption }) => ({
     ...current,
     sortOption,
   }))
-  .on(fromProductsPage.searchQueryChanged, (current, { query }) => ({
+  .on(fromNavbar.searchQueryChanged, (current, { query }) => ({
     ...current,
     searchQuery: query,
   }))
-  .on(fromProductsPage.priceRangeChanged, (current, { maxPrice }) => ({
+  .on(fromNavbar.searchCleared, (current) => ({ ...current, searchQuery: '' }))
+  .on(fromProductFilter.priceRangeChanged, (current, { maxPrice }) => ({
     ...current,
     maxPrice,
   }))
-  .on(fromProductsPage.badgeFilterToggled, (current, { filter }) => ({
+  .on(fromProductFilter.badgeFilterSelected, (current, { filter }) => ({
     ...current,
     badgeFilter: filter,
   }))
-  .on(fromProductDetails.selectProduct, (current, { id }) => ({
+  .on(fromProductCard.detailsRequested, (current, { id }) => ({
     ...current,
     selectedId: id,
   }))
-  .on(fromProductDetails.clearSelectedProduct, (current) => ({
+  .on(fromProductDetailsModal.dismissed, (current) => ({
     ...current,
     selectedId: null,
+  }))
+  .on(fromCatalogPage.filtersReset, fromNavbar.homeSelected, (current) => ({
+    ...current,
+    selectedCategory: 'All',
+    searchQuery: '',
+    maxPrice: 300,
+    badgeFilter: 'all',
   }));
 
 export const productsViews = productsState.views;

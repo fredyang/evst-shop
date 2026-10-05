@@ -2,17 +2,17 @@ import { inject } from '@angular/core';
 import { tasks } from '@evst/store';
 import { map, tap } from 'rxjs/operators';
 import { StorageService } from '../../../core/services/storage.service';
-import { fromWishlist } from './wishlist.events';
-import { fromProductCard } from '../../cart/evst/cart.events';
+import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
+import { fromProductCard, fromProductDetailsModal } from '../../products/evst/product-interaction.events';
 import { fromNotification } from '../../ui/evst/ui.events';
 import { wishlistViews } from './wishlist.state';
+import { fromAppShell } from '../../../app.events';
 
 export const wishlistTasks = tasks((on) => ({
-  moveItemToCart: on(fromWishlist.moveToCart, (pipe) =>
-    pipe(map(({ product }) => fromProductCard.addToCart({ product, quantity: 1 }))),
+  restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
+    pipe(map(() => fromWishlistStorage.loaded({ items: storage.getItem('novamart_wishlist', []) }))),
   ),
-
-  notifyOnToggle: on(fromWishlist.toggleItem, (pipe) =>
+  notifyOnToggle: on(fromProductCard.wishlistToggled, fromProductDetailsModal.wishlistToggled, (pipe) =>
     pipe(
       map(({ product }) => {
         const isNowInWishlist = wishlistViews.items.signal()().some((p) => p.id === product.id);
@@ -29,10 +29,11 @@ export const wishlistTasks = tasks((on) => ({
   ),
 
   saveWishlistStorage: on(
-    fromWishlist.toggleItem,
-    fromWishlist.removeItem,
-    fromWishlist.moveToCart,
-    fromWishlist.clear,
+    fromProductCard.wishlistToggled,
+    fromProductDetailsModal.wishlistToggled,
+    fromWishlistDrawer.itemRemoved,
+    fromWishlistDrawer.itemMovedToCart,
+    fromWishlistDrawer.cleared,
     (pipe, storage = inject(StorageService)) =>
       pipe(
         tap(() => {

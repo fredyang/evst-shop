@@ -1,15 +1,6 @@
 import { emptyProps, props } from '@ngrx/store';
 import { events } from '@evst/store';
-import { Product } from '../../../core/models/product.model';
 import { CartItem, PromoCode } from '../../../core/models/cart.model';
-
-export const fromProductCard = events('Product Card', {
-  addToCart: props<{ product: Product; quantity?: number }>(),
-});
-
-export const fromProductDetailsPage = events('Product Details Page', {
-  addToCart: props<{ product: Product; quantity: number }>(),
-});
 
 export const fromCartDrawer = events('Cart Drawer', {
   incrementQuantity: props<{ productId: string }>(),

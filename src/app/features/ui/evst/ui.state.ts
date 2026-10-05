@@ -36,12 +36,6 @@ export const uiState = state('ui', initialState)
     ...current,
     isMobileNavOpen: !current.isMobileNavOpen,
   }))
-  .on(fromDrawer.closeAll, (current) => ({
-    ...current,
-    isCartDrawerOpen: false,
-    isWishlistDrawerOpen: false,
-    isMobileNavOpen: false,
-  }))
   .on(fromDrawer.closeCart, (current) => ({
     ...current,
     isCartDrawerOpen: false,
@@ -54,7 +48,7 @@ export const uiState = state('ui', initialState)
     ...current,
     toasts: [...current.toasts, { id, message, type: toastType, duration }],
   }))
-  .on(fromToast.dismiss, fromNotification.dismissRequested, (current, { id }) => ({
+  .on(fromToast.dismiss, (current, { id }) => ({
     ...current,
     toasts: current.toasts.filter((t) => t.id !== id),
   }));

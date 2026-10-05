@@ -4,10 +4,10 @@ import {
   fromCartDrawer,
   fromCartStorage,
   fromCheckout,
-  fromProductCard,
-  fromProductDetailsPage,
   fromPromoValidation,
 } from './cart.events';
+import { fromProductCard, fromProductDetailsModal } from '../../products/evst/product-interaction.events';
+import { fromWishlistDrawer } from '../../wishlist/evst/wishlist.events';
 
 interface CartState {
   items: CartItem[];
@@ -102,7 +102,8 @@ export const cartState = state('cart', initialState)
   }))
   .on(
     fromProductCard.addToCart,
-    fromProductDetailsPage.addToCart,
+    fromProductDetailsModal.addToCart,
+    fromWishlistDrawer.itemMovedToCart,
     (current, { product, quantity = 1 }) => {
       const existingIndex = current.items.findIndex(
         (i) => i.product.id === product.id,

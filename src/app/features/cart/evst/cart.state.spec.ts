@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { cartState, cartViews } from './cart.state';
 import {
   fromCartDrawer,
-  fromProductCard,
   fromPromoValidation,
   fromCheckout,
 } from './cart.events';
+import { fromProductCard } from '../../products/evst/product-interaction.events';
 import { Product } from '../../../core/models/product.model';
 
 const mockProduct: Product = {

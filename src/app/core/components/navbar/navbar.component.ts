@@ -4,7 +4,6 @@ import { Router, RouterModule } from '@angular/router';
 import { cartViews } from '../../../features/cart/evst/cart.state';
 import { wishlistViews } from '../../../features/wishlist/evst/wishlist.state';
 import { productsViews } from '../../../features/products/evst/products.state';
-import { fromProductsPage } from '../../../features/products/evst/products.events';
 import { fromNavbar } from '../../../features/ui/evst/ui.events';
 import { uiViews } from '../../../features/ui/evst/ui.state';
 import { ProductCategory } from '../../models/product.model';
@@ -366,15 +365,15 @@ export class NavbarComponent {
 
   onSearchInput(event: Event): void {
     const query = (event.target as HTMLInputElement).value;
-    fromProductsPage.searchQueryChanged.publish({ query });
+    fromNavbar.searchQueryChanged.publish({ query });
   }
 
   clearSearch(): void {
-    fromProductsPage.searchQueryChanged.publish({ query: '' });
+    fromNavbar.searchCleared.publish();
   }
 
   selectCategory(category: ProductCategory): void {
-    fromProductsPage.categorySelected.publish({ category });
+    fromNavbar.categorySelected.publish({ category });
     this.router.navigate(['/']);
   }
 
@@ -391,7 +390,6 @@ export class NavbarComponent {
   }
 
   onLogoClick(): void {
-    fromProductsPage.categorySelected.publish({ category: 'All' });
-    fromProductsPage.searchQueryChanged.publish({ query: '' });
+    fromNavbar.homeSelected.publish();
   }
 }

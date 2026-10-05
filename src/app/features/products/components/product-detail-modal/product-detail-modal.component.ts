@@ -1,9 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { productsViews } from '../../evst/products.state';
-import { fromProductDetails } from '../../evst/products.events';
-import { fromProductCard } from '../../../cart/evst/cart.events';
-import { fromWishlist } from '../../../wishlist/evst/wishlist.events';
+import { fromProductDetailsModal } from '../../evst/product-interaction.events';
 import { wishlistViews } from '../../../wishlist/evst/wishlist.state';
 
 @Component({
@@ -463,7 +461,7 @@ export class ProductDetailModalComponent {
   });
 
   closeModal(): void {
-    fromProductDetails.clearSelectedProduct.publish();
+    fromProductDetailsModal.dismissed.publish();
     this.qty.set(1);
   }
 
@@ -478,11 +476,11 @@ export class ProductDetailModalComponent {
   }
 
   addToCart(prod: any): void {
-    fromProductCard.addToCart.publish({ product: prod, quantity: this.qty() });
+    fromProductDetailsModal.addToCart.publish({ product: prod, quantity: this.qty() });
     this.closeModal();
   }
 
   toggleWishlist(prod: any): void {
-    fromWishlist.toggleItem.publish({ product: prod });
+    fromProductDetailsModal.wishlistToggled.publish({ product: prod });
   }
 }

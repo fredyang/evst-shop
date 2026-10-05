@@ -1,10 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { productsState } from './products.state';
-import {
-  fromProductDetails,
-  fromProductsApi,
-  fromProductsPage,
-} from './products.events';
+import { fromProductsApi } from './products.events';
+import { fromNavbar } from '../../ui/evst/ui.events';
+import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
 import { Product } from '../../../core/models/product.model';
 
 const sampleProducts: Product[] = [
@@ -66,24 +64,24 @@ describe('Products State (EVST)', () => {
     );
     s = productsState.reducer(
       s,
-      fromProductDetails.selectProduct({ id: 'p1' }),
+      fromProductCard.detailsRequested({ id: 'p1' }),
     );
     expect(s.selectedId).toBe('p1');
 
-    s = productsState.reducer(s, fromProductDetails.clearSelectedProduct());
+    s = productsState.reducer(s, fromProductDetailsModal.dismissed());
     expect(s.selectedId).toBeNull();
   });
 
   it('should change category and search query', () => {
     let s = productsState.reducer(
       undefined,
-      fromProductsPage.categorySelected({ category: 'Fashion' }),
+      fromNavbar.categorySelected({ category: 'Fashion' }),
     );
     expect(s.selectedCategory).toBe('Fashion');
 
     s = productsState.reducer(
       s,
-      fromProductsPage.searchQueryChanged({ query: 'warm' }),
+      fromNavbar.searchQueryChanged({ query: 'warm' }),
     );
     expect(s.searchQuery).toBe('warm');
   });

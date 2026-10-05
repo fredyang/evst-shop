@@ -1,6 +1,7 @@
 import { state, view } from '@evst/store';
 import { Product } from '../../../core/models/product.model';
-import { fromWishlist } from './wishlist.events';
+import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
+import { fromProductCard, fromProductDetailsModal } from '../../products/evst/product-interaction.events';
 
 interface WishlistState {
   items: Product[];
@@ -15,7 +16,7 @@ export const wishlistState = state('wishlist', initialState)
     itemCount: view(items, (all) => all.length),
     itemIds: view(items, (all) => all.map((p) => p.id)),
   }))
-  .on(fromWishlist.toggleItem, (current, { product }) => {
+  .on(fromProductCard.wishlistToggled, fromProductDetailsModal.wishlistToggled, (current, { product }) => {
     const exists = current.items.some((p) => p.id === product.id);
     return {
       ...current,
@@ -24,17 +25,18 @@ export const wishlistState = state('wishlist', initialState)
         : [...current.items, product],
     };
   })
-  .on(fromWishlist.removeItem, (current, { productId }) => ({
+  .on(fromWishlistDrawer.itemRemoved, (current, { productId }) => ({
     ...current,
     items: current.items.filter((p) => p.id !== productId),
   }))
-  .on(fromWishlist.moveToCart, (current, { product }) => ({
+  .on(fromWishlistDrawer.itemMovedToCart, (current, { product }) => ({
     ...current,
     items: current.items.filter((p) => p.id !== product.id),
   }))
-  .on(fromWishlist.clear, (current) => ({
+  .on(fromWishlistDrawer.cleared, (current) => ({
     ...current,
     items: [],
-  }));
+  }))
+  .on(fromWishlistStorage.loaded, (current, { items }) => ({ ...current, items }));
 
 export const wishlistViews = wishlistState.views;

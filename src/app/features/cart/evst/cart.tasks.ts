@@ -4,16 +4,15 @@ import { of } from 'rxjs';
 import { map, mergeMap, switchMap, tap } from 'rxjs/operators';
 import { StorageService } from '../../../core/services/storage.service';
 import { PromoCode } from '../../../core/models/cart.model';
+import { fromCartDrawer, fromCartStorage, fromCheckout, fromPromoValidation } from './cart.events';
 import {
-  fromCartDrawer,
-  fromCartStorage,
-  fromCheckout,
   fromProductCard,
-  fromProductDetailsPage,
-  fromPromoValidation,
-} from './cart.events';
+  fromProductDetailsModal,
+} from '../../products/evst/product-interaction.events';
+import { fromWishlistDrawer } from '../../wishlist/evst/wishlist.events';
 import { fromNotification } from '../../ui/evst/ui.events';
 import { cartViews } from './cart.state';
+import { fromAppShell } from '../../../app.events';
 
 const VALID_PROMOS: Record<string, PromoCode> = {
   SAVE20: {
@@ -38,9 +37,13 @@ const VALID_PROMOS: Record<string, PromoCode> = {
 };
 
 export const cartTasks = tasks((on) => ({
+  restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
+    pipe(map(() => fromCartStorage.loaded({ items: storage.getItem('novamart_cart', []) }))),
+  ),
   notifyOnAdd: on(
     fromProductCard.addToCart,
-    fromProductDetailsPage.addToCart,
+    fromProductDetailsModal.addToCart,
+    fromWishlistDrawer.itemMovedToCart,
     (pipe) =>
       pipe(
         map(({ product, quantity = 1 }) =>
@@ -54,28 +57,26 @@ export const cartTasks = tasks((on) => ({
       ),
   ),
 
-  validatePromo: on(
-    fromCartDrawer.applyPromoCode,
-    (pipe) =>
-      pipe(
-        switchMap(({ code }) => {
-          const upper = code.trim().toUpperCase();
-          const promo = VALID_PROMOS[upper];
-          if (!promo) {
-            return of(
-              fromPromoValidation.promoRejected({
-                message: `Promo code "${code}" is invalid. Try "SAVE20" or "FREESHIP".`,
-              }),
-            );
-          }
-          return of(fromPromoValidation.promoApplied({ promo }));
-        }),
-      ),
+  validatePromo: on(fromCartDrawer.applyPromoCode, (pipe) =>
+    pipe(
+      switchMap(({ code }) => {
+        const upper = code.trim().toUpperCase();
+        const promo = VALID_PROMOS[upper];
+        if (!promo) {
+          return of(
+            fromPromoValidation.promoRejected({
+              message: `Promo code "${code}" is invalid. Try "SAVE20" or "FREESHIP".`,
+            }),
+          );
+        }
+        return of(fromPromoValidation.promoApplied({ promo }));
+      }),
+    ),
   ),
 
   saveToStorage: on(
     fromProductCard.addToCart,
-    fromProductDetailsPage.addToCart,
+    fromProductDetailsModal.addToCart,
     fromCartDrawer.incrementQuantity,
     fromCartDrawer.decrementQuantity,
     fromCartDrawer.removeItem,
@@ -87,6 +88,13 @@ export const cartTasks = tasks((on) => ({
           storage.setItem('novamart_cart', items);
         }),
       ),
+    { dispatch: false },
+  ),
+
+  saveAfterWishlistMove: on(
+    fromWishlistDrawer.itemMovedToCart,
+    (pipe, storage = inject(StorageService)) =>
+      pipe(tap(() => storage.setItem('novamart_cart', cartViews.items.signal()()))),
     { dispatch: false },
   ),
 

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { productsViews } from '../../evst/products.state';
-import { fromProductsPage } from '../../evst/products.events';
+import { fromCatalogPage } from '../../evst/products.events';
 import { ProductCardComponent } from '../../components/product-card/product-card.component';
 import { ProductFilterComponent } from '../../components/product-filter/product-filter.component';
 
@@ -303,17 +303,14 @@ export class CatalogPageComponent implements OnInit {
   readonly searchQuery = productsViews.searchQuery.signal();
 
   ngOnInit(): void {
-    fromProductsPage.enter.publish();
+    fromCatalogPage.entered.publish();
   }
 
   retryLoad(): void {
-    fromProductsPage.enter.publish();
+    fromCatalogPage.loadRetried.publish();
   }
 
   resetFilters(): void {
-    fromProductsPage.searchQueryChanged.publish({ query: '' });
-    fromProductsPage.categorySelected.publish({ category: 'All' });
-    fromProductsPage.badgeFilterToggled.publish({ filter: 'all' });
-    fromProductsPage.priceRangeChanged.publish({ maxPrice: 300 });
+    fromCatalogPage.filtersReset.publish();
   }
 }
