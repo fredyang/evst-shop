@@ -8,12 +8,12 @@ An e-commerce online shopping application built with **Angular 22** and **[EVST 
 
 **EVST** organizes feature code around four clear concepts:
 
-| Concept | Role | Example in NovaMart |
-| :--- | :--- | :--- |
-| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`. | `fromProductCard.addToCart.publish({ product })` |
-| **View** | Exposes read-only state to consumers as Angular Signals or Observables. Created with `state.views` or `view()`. | `readonly cartCount = cartViews.itemCount.signal()` |
-| **State** | Handles events via pure state transitions and exposes Views. Created with `state().withViews().on()`. | `cartState.on(fromProductCard.addToCart, (current, payload) => ...)` |
-| **Task** | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `tasks((on) => ...)`. | `on(fromCheckoutPage.submitOrder, (pipe) => ...)` |
+| Concept   | Role                                                                                                                                                    | Example in NovaMart                                                  |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------- |
+| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                      | `fromProductCard.addToCart.publish({ product })`                     |
+| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `state.views` or `view()`.                                         | `readonly cartCount = cartViews.itemCount.signal()`                  |
+| **State** | Handles events via pure state transitions and exposes Views. Created with `state().withViews().on()`.                                                   | `cartState.on(fromProductCard.addToCart, (current, payload) => ...)` |
+| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `tasks((on) => ...)`. | `on(fromCheckoutPage.submitOrder, (pipe) => ...)`                    |
 
 ---
 
@@ -93,6 +93,7 @@ src/app/
 ## ⚡ EVST Highlights in this App
 
 ### 1. Consumer Components use Signals and Publish
+
 Components do not inject `Store` or dispatch commands manually. They only read **Views as Signals** and publish **Events**:
 
 ```ts
@@ -109,22 +110,21 @@ export class ProductCardComponent {
 ```
 
 ### 2. Derived Views with `withViews()`
+
 Derived data like `grandTotal` or `filteredProducts` are memoized selectors exposed as Views:
 
 ```ts
-export const cartState = state('cart', initialState)
-  .withViews(({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
-    grandTotal: view(
-      subtotal,
-      discountAmount,
-      shippingFee,
-      taxAmount,
-      (sub, disc, ship, tax) => Math.max(0, sub - disc + ship + tax),
+export const cartState = state('cart', initialState).withViews(
+  ({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
+    grandTotal: view(subtotal, discountAmount, shippingFee, taxAmount, (sub, disc, ship, tax) =>
+      Math.max(0, sub - disc + ship + tax),
     ),
-  }));
+  }),
+);
 ```
 
 ### 3. Asynchronous Tasks with Outcome Events
+
 Tasks handle effects and map results into outcome events:
 
 ```ts
@@ -143,6 +143,7 @@ export const productsTasks = tasks((on) => ({
 ```
 
 ### 4. Zero-Hassle Unit Testing
+
 Every State exposes `.reducer` directly. State transitions can be tested purely without injectors or Store mock setups:
 
 ```ts
@@ -160,20 +161,26 @@ it('adds item to cart on fromProductCard.addToCart', () => {
 ## 🛠️ Getting Started
 
 ### Development Server
+
 ```bash
 npm start
 # or: ng serve
 ```
+
 Navigate to `http://localhost:4200/`.
 
 ### Run Unit Tests
+
 ```bash
 npm test -- --watch=false
 ```
+
 All 5 test suites (17 tests) run via Vitest.
 
 ### Production Build
+
 ```bash
 npm run build
 ```
+
 Generates production assets in `dist/evst-shop/`.

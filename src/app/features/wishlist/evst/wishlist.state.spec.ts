@@ -26,18 +26,12 @@ describe('Wishlist State (EVST)', () => {
     expect(s.items.length).toBe(0);
 
     // Toggle in
-    s = wishlistState.reducer(
-      s,
-      fromProductCard.wishlistToggled({ product: mockProduct }),
-    );
+    s = wishlistState.reducer(s, fromProductCard.wishlistToggled({ product: mockProduct }));
     expect(s.items.length).toBe(1);
     expect(s.items[0].id).toBe('w-1');
 
     // Toggle out
-    s = wishlistState.reducer(
-      s,
-      fromProductCard.wishlistToggled({ product: mockProduct }),
-    );
+    s = wishlistState.reducer(s, fromProductCard.wishlistToggled({ product: mockProduct }));
     expect(s.items.length).toBe(0);
   });
 
@@ -48,16 +42,10 @@ describe('Wishlist State (EVST)', () => {
     );
     expect(s.items.length).toBe(1);
 
-    s = wishlistState.reducer(
-      s,
-      fromWishlistDrawer.itemRemoved({ productId: 'w-1' }),
-    );
+    s = wishlistState.reducer(s, fromWishlistDrawer.itemRemoved({ productId: 'w-1' }));
     expect(s.items.length).toBe(0);
 
-    s = wishlistState.reducer(
-      s,
-      fromProductCard.wishlistToggled({ product: mockProduct }),
-    );
+    s = wishlistState.reducer(s, fromProductCard.wishlistToggled({ product: mockProduct }));
     s = wishlistState.reducer(s, fromWishlistDrawer.cleared());
     expect(s.items.length).toBe(0);
   });

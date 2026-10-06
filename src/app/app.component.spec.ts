@@ -8,11 +8,7 @@ describe('AppComponent (EVST Shell)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [
-        provideRouter([]),
-        provideEvst({ devtools: false }),
-        appBundle.provide(),
-      ],
+      providers: [provideRouter([]), provideEvst({ devtools: false }), appBundle.provide()],
     }).compileComponents();
   });
 

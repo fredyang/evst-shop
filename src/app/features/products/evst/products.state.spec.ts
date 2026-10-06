@@ -62,10 +62,7 @@ describe('Products State (EVST)', () => {
       undefined,
       fromProductsApi.loadedSuccess({ products: sampleProducts }),
     );
-    s = productsState.reducer(
-      s,
-      fromProductCard.detailsRequested({ id: 'p1' }),
-    );
+    s = productsState.reducer(s, fromProductCard.detailsRequested({ id: 'p1' }));
     expect(s.selectedId).toBe('p1');
 
     s = productsState.reducer(s, fromProductDetailsModal.dismissed());
@@ -73,16 +70,10 @@ describe('Products State (EVST)', () => {
   });
 
   it('should change category and search query', () => {
-    let s = productsState.reducer(
-      undefined,
-      fromNavbar.categorySelected({ category: 'Fashion' }),
-    );
+    let s = productsState.reducer(undefined, fromNavbar.categorySelected({ category: 'Fashion' }));
     expect(s.selectedCategory).toBe('Fashion');
 
-    s = productsState.reducer(
-      s,
-      fromNavbar.searchQueryChanged({ query: 'warm' }),
-    );
+    s = productsState.reducer(s, fromNavbar.searchQueryChanged({ query: 'warm' }));
     expect(s.searchQuery).toBe('warm');
   });
 });

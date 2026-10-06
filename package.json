@@ -18,7 +18,7 @@
     "@angular/forms": "^22.2.0",
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
-    "@evst/store": "^0.1.0",
+    "@evst/store": "^0.2.0",
     "@ngrx/effects": "22.0.1",
     "@ngrx/entity": "22.0.1",
     "@ngrx/operators": "22.0.1",
@@ -31,12 +31,18 @@
     "@angular/build": "^22.2.1",
     "@angular/cli": "^22.2.1",
     "@angular/compiler-cli": "^22.2.0",
-    "@evst/eslint-plugin": "^0.1.0",
+    "@evst/eslint-plugin": "^0.2.0",
     "eslint": "^9.39.5",
     "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.71.0",
     "vitest": "^5.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "lmdb@3.5.6": true,
+    "msgpackr-extract@3.0.4": true
   }
 }

@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { cartState, cartViews } from './cart.state';
-import {
-  fromCartDrawer,
-  fromPromoValidation,
-  fromCheckout,
-} from './cart.events';
+import { fromCartDrawer, fromPromoValidation, fromCheckout } from './cart.events';
 import { fromProductCard } from '../../products/evst/product-interaction.events';
 import { Product } from '../../../core/models/product.model';
 
@@ -54,16 +50,10 @@ describe('Cart State (EVST)', () => {
       fromProductCard.addToCart({ product: mockProduct, quantity: 2 }),
     );
 
-    state = cartState.reducer(
-      state,
-      fromCartDrawer.incrementQuantity({ productId: 'test-1' }),
-    );
+    state = cartState.reducer(state, fromCartDrawer.incrementQuantity({ productId: 'test-1' }));
     expect(state.items[0].quantity).toBe(3);
 
-    state = cartState.reducer(
-      state,
-      fromCartDrawer.decrementQuantity({ productId: 'test-1' }),
-    );
+    state = cartState.reducer(state, fromCartDrawer.decrementQuantity({ productId: 'test-1' }));
     expect(state.items[0].quantity).toBe(2);
   });
 
@@ -73,10 +63,7 @@ describe('Cart State (EVST)', () => {
       fromProductCard.addToCart({ product: mockProduct, quantity: 1 }),
     );
 
-    state = cartState.reducer(
-      state,
-      fromCartDrawer.decrementQuantity({ productId: 'test-1' }),
-    );
+    state = cartState.reducer(state, fromCartDrawer.decrementQuantity({ productId: 'test-1' }));
     expect(state.items.length).toBe(0);
   });
 

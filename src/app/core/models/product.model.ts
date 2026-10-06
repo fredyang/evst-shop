@@ -1,16 +1,7 @@
 export type ProductCategory =
-  | 'All'
-  | 'Electronics'
-  | 'Fashion'
-  | 'Home & Living'
-  | 'Wellness & Outdoor';
+  'All' | 'Electronics' | 'Fashion' | 'Home & Living' | 'Wellness & Outdoor';
 
-export type ProductSortOption =
-  | 'featured'
-  | 'price-asc'
-  | 'price-desc'
-  | 'rating'
-  | 'popularity';
+export type ProductSortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'popularity';
 
 export interface ProductReview {
   id: string;

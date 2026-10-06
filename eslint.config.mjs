@@ -1,21 +1,21 @@
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import evst from "@evst/eslint-plugin";
-import tseslint from "typescript-eslint";
+import evst from '@evst/eslint-plugin';
+import tseslint from 'typescript-eslint';
 
 const tsconfigRootDir = dirname(fileURLToPath(import.meta.url));
 
 export default [
   {
-    ignores: ["dist/**", "coverage/**"],
+    ignores: ['dist/**', 'coverage/**'],
   },
   {
-    files: ["**/*.ts"],
+    files: ['**/*.ts'],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
-        project: ["./tsconfig.app.json", "./tsconfig.spec.json"],
+        project: ['./tsconfig.app.json', './tsconfig.spec.json'],
         tsconfigRootDir,
       },
     },

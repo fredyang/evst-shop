@@ -7,7 +7,9 @@ import { Order } from '../models/order.model';
   providedIn: 'root',
 })
 export class CheckoutService {
-  processOrder(orderData: Omit<Order, 'id' | 'date' | 'status' | 'estimatedDelivery'>): Observable<Order> {
+  processOrder(
+    orderData: Omit<Order, 'id' | 'date' | 'status' | 'estimatedDelivery'>,
+  ): Observable<Order> {
     // Basic verification
     if (!orderData.items || orderData.items.length === 0) {
       return throwError(() => new Error('Cannot process order with empty cart.'));
@@ -15,10 +17,17 @@ export class CheckoutService {
 
     const orderId = 'ORD-' + Math.random().toString(36).substring(2, 8).toUpperCase();
     const date = new Date().toISOString();
-    
+
     // Delivery estimated 3 to 5 business days ahead
     const deliveryDate = new Date();
-    deliveryDate.setDate(deliveryDate.getDate() + (orderData.shippingSpeed === 'overnight' ? 1 : orderData.shippingSpeed === 'express' ? 2 : 4));
+    deliveryDate.setDate(
+      deliveryDate.getDate() +
+        (orderData.shippingSpeed === 'overnight'
+          ? 1
+          : orderData.shippingSpeed === 'express'
+            ? 2
+            : 4),
+    );
 
     const confirmedOrder: Order = {
       ...orderData,

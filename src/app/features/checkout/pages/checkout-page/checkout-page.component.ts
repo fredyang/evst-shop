@@ -17,9 +17,16 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
         <!-- Breadcrumb & Back -->
         <nav class="checkout-nav">
           <a routerLink="/" class="back-link">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="19" y1="12" x2="5" y2="12"/>
-              <polyline points="12 19 5 12 12 5"/>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
             </svg>
             <span>Back to Catalog</span>
           </a>
@@ -37,22 +44,38 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
             <div class="checkout-main">
               <!-- Progress Stepper -->
               <div class="stepper">
-                <div class="step-indicator" [class.active]="currentStep() >= 1" (click)="setStep(1)">
+                <div
+                  class="step-indicator"
+                  [class.active]="currentStep() >= 1"
+                  (click)="setStep(1)"
+                >
                   <span class="step-num">1</span>
                   <span class="step-title">Shipping</span>
                 </div>
                 <div class="step-line" [class.active]="currentStep() >= 2"></div>
-                <div class="step-indicator" [class.active]="currentStep() >= 2" (click)="setStep(2)">
+                <div
+                  class="step-indicator"
+                  [class.active]="currentStep() >= 2"
+                  (click)="setStep(2)"
+                >
                   <span class="step-num">2</span>
                   <span class="step-title">Delivery</span>
                 </div>
                 <div class="step-line" [class.active]="currentStep() >= 3"></div>
-                <div class="step-indicator" [class.active]="currentStep() >= 3" (click)="setStep(3)">
+                <div
+                  class="step-indicator"
+                  [class.active]="currentStep() >= 3"
+                  (click)="setStep(3)"
+                >
                   <span class="step-num">3</span>
                   <span class="step-title">Payment</span>
                 </div>
                 <div class="step-line" [class.active]="currentStep() >= 4"></div>
-                <div class="step-indicator" [class.active]="currentStep() >= 4" (click)="setStep(4)">
+                <div
+                  class="step-indicator"
+                  [class.active]="currentStep() >= 4"
+                  (click)="setStep(4)"
+                >
                   <span class="step-num">4</span>
                   <span class="step-title">Review</span>
                 </div>
@@ -146,9 +169,7 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                   </div>
 
                   <div class="step-actions">
-                    <button class="btn-next" (click)="setStep(2)">
-                      Continue to Delivery
-                    </button>
+                    <button class="btn-next" (click)="setStep(2)">Continue to Delivery</button>
                   </div>
                 </section>
               }
@@ -170,7 +191,9 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                       <input type="radio" name="speed" [checked]="shippingSpeed() === 'standard'" />
                       <div class="speed-info">
                         <strong>Standard Shipping (3-5 business days)</strong>
-                        <span>{{ shippingFee() === 0 ? 'FREE' : ('$' + shippingFee().toFixed(2)) }}</span>
+                        <span>{{
+                          shippingFee() === 0 ? 'FREE' : '$' + shippingFee().toFixed(2)
+                        }}</span>
                       </div>
                     </div>
 
@@ -191,7 +214,11 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                       [class.selected]="shippingSpeed() === 'overnight'"
                       (click)="selectSpeed('overnight')"
                     >
-                      <input type="radio" name="speed" [checked]="shippingSpeed() === 'overnight'" />
+                      <input
+                        type="radio"
+                        name="speed"
+                        [checked]="shippingSpeed() === 'overnight'"
+                      />
                       <div class="speed-info">
                         <strong>Next-Day Overnight Delivery</strong>
                         <span>\${{ (shippingFee() + 18.99).toFixed(2) }}</span>
@@ -289,13 +316,19 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                   <div class="review-box">
                     <div class="review-summary-row">
                       <strong>Deliver To:</strong>
-                      <span>{{ shippingAddress().fullName }} — {{ shippingAddress().street }}, {{ shippingAddress().city }}, {{ shippingAddress().state }} {{ shippingAddress().zipCode }}</span>
+                      <span
+                        >{{ shippingAddress().fullName }} — {{ shippingAddress().street }},
+                        {{ shippingAddress().city }}, {{ shippingAddress().state }}
+                        {{ shippingAddress().zipCode }}</span
+                      >
                       <button class="link-edit" (click)="setStep(1)">Edit</button>
                     </div>
 
                     <div class="review-summary-row">
                       <strong>Shipping Method:</strong>
-                      <span style="text-transform: capitalize;">{{ shippingSpeed() }} delivery</span>
+                      <span style="text-transform: capitalize;"
+                        >{{ shippingSpeed() }} delivery</span
+                      >
                       <button class="link-edit" (click)="setStep(2)">Edit</button>
                     </div>
 
@@ -313,8 +346,14 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                   }
 
                   <div class="step-actions dual-actions">
-                    <button class="btn-back" (click)="setStep(3)" [disabled]="isSubmitting()">Back</button>
-                    <button class="btn-place-order" (click)="placeOrder()" [disabled]="isSubmitting()">
+                    <button class="btn-back" (click)="setStep(3)" [disabled]="isSubmitting()">
+                      Back
+                    </button>
+                    <button
+                      class="btn-place-order"
+                      (click)="placeOrder()"
+                      [disabled]="isSubmitting()"
+                    >
                       @if (isSubmitting()) {
                         <div class="spinner-sm"></div>
                         <span>Processing Order...</span>
@@ -334,12 +373,20 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                 <div class="summary-items">
                   @for (item of cartItems(); track item.product.id) {
                     <div class="summary-item">
-                      <img [src]="item.product.imageUrl" [alt]="item.product.name" class="summary-img" />
+                      <img
+                        [src]="item.product.imageUrl"
+                        [alt]="item.product.name"
+                        class="summary-img"
+                      />
                       <div class="summary-item-info">
                         <h5>{{ item.product.name }}</h5>
-                        <div class="summary-item-qty">Qty: {{ item.quantity }} × \${{ item.product.price.toFixed(2) }}</div>
+                        <div class="summary-item-qty">
+                          Qty: {{ item.quantity }} × \${{ item.product.price.toFixed(2) }}
+                        </div>
                       </div>
-                      <span class="summary-item-total">\${{ (item.product.price * item.quantity).toFixed(2) }}</span>
+                      <span class="summary-item-total"
+                        >\${{ (item.product.price * item.quantity).toFixed(2) }}</span
+                      >
                     </div>
                   }
                 </div>
@@ -357,7 +404,9 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
                   }
                   <div class="total-row">
                     <span>Shipping ({{ shippingSpeed() }})</span>
-                    <span>{{ calculatedShipping() === 0 ? 'FREE' : ('$' + calculatedShipping().toFixed(2)) }}</span>
+                    <span>{{
+                      calculatedShipping() === 0 ? 'FREE' : '$' + calculatedShipping().toFixed(2)
+                    }}</span>
                   </div>
                   <div class="total-row">
                     <span>Tax (8%)</span>
@@ -375,382 +424,386 @@ import { ShippingSpeed } from '../../../../core/models/order.model';
       </div>
     </div>
   `,
-  styles: [`
-    .checkout-page {
-      padding: 32px 24px 64px;
-      min-height: 80vh;
-    }
-    .checkout-container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .checkout-nav {
-      margin-bottom: 24px;
-    }
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--slate-600);
-      transition: color 0.15s;
-    }
-    .back-link:hover {
-      color: var(--primary-600);
-    }
-
-    .empty-checkout {
-      text-align: center;
-      padding: 80px 24px;
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px dashed var(--slate-300);
-    }
-    .empty-checkout h2 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 8px;
-    }
-    .empty-checkout p {
-      color: var(--slate-500);
-      margin-bottom: 24px;
-    }
-    .btn-return-shop {
-      display: inline-block;
-      background: var(--primary-600);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 12px 24px;
-      border-radius: var(--radius-md);
-    }
-
-    .checkout-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    /* Stepper */
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      background: #ffffff;
-      padding: 16px 24px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-    }
-    .step-indicator {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      opacity: 0.5;
-      transition: opacity 0.2s;
-    }
-    .step-indicator.active {
-      opacity: 1;
-    }
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 9999px;
-      background: var(--slate-200);
-      color: var(--slate-700);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-    .step-indicator.active .step-num {
-      background: var(--primary-600);
-      color: #ffffff;
-    }
-    .step-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--slate-800);
-    }
-    .step-line {
-      flex: 1;
-      height: 2px;
-      background: var(--slate-200);
-      margin: 0 12px;
-    }
-    .step-line.active {
-      background: var(--primary-600);
-    }
-
-    /* Checkout Card */
-    .checkout-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-header {
-      margin-bottom: 24px;
-    }
-    .card-header h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
-    .card-header p {
-      font-size: 0.88rem;
-      color: var(--slate-500);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .full-width {
-      grid-column: span 2;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .form-group label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--slate-700);
-    }
-    .form-group input {
-      padding: 10px 14px;
-      border: 1px solid var(--slate-300);
-      border-radius: var(--radius-md);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    .form-group input:focus {
-      border-color: var(--primary-500);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
-    }
-
-    /* Speed options */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .speed-option {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px;
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .speed-option:hover {
-      border-color: var(--slate-300);
-      background: var(--slate-50);
-    }
-    .speed-option.selected {
-      border-color: var(--primary-600);
-      background: var(--primary-50);
-    }
-    .speed-info {
-      flex: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .speed-info strong {
-      font-size: 0.92rem;
-      color: var(--slate-800);
-    }
-
-    /* Review Box */
-    .review-box {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      background: var(--slate-50);
-      padding: 20px;
-      border-radius: var(--radius-md);
-      margin-bottom: 24px;
-      font-size: 0.88rem;
-    }
-    .review-summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .review-summary-row strong {
-      color: var(--slate-800);
-      min-width: 140px;
-    }
-    .review-summary-row span {
-      flex: 1;
-      color: var(--slate-600);
-    }
-    .link-edit {
-      color: var(--primary-600);
-      font-weight: 600;
-      font-size: 0.82rem;
-    }
-
-    .error-banner {
-      background: #fef2f2;
-      border-left: 4px solid var(--danger-500);
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      color: #b91c1c;
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-    }
-
-    .step-actions {
-      margin-top: 24px;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .dual-actions {
-      justify-content: space-between;
-    }
-    .btn-next, .btn-place-order {
-      background: var(--primary-600);
-      color: #ffffff;
-      padding: 12px 28px;
-      border-radius: var(--radius-md);
-      font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.4);
-      transition: all 0.15s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-next:hover, .btn-place-order:hover:not(:disabled) {
-      background: var(--primary-700);
-    }
-    .btn-place-order:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .btn-back {
-      background: var(--slate-100);
-      color: var(--slate-700);
-      padding: 12px 24px;
-      border-radius: var(--radius-md);
-      font-weight: 600;
-    }
-    .spinner-sm {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    /* Sidebar Summary */
-    .summary-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-color);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .summary-card h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .summary-items {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 300px;
-      overflow-y: auto;
-      margin-bottom: 16px;
-      padding-right: 4px;
-    }
-    .summary-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-    }
-    .summary-img {
-      width: 48px;
-      height: 48px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-    }
-    .summary-item-info {
-      flex: 1;
-    }
-    .summary-item-info h5 {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--slate-800);
-      line-height: 1.3;
-    }
-    .summary-item-qty {
-      font-size: 0.78rem;
-      color: var(--slate-500);
-    }
-    .summary-item-total {
-      font-weight: 700;
-      color: var(--slate-900);
-    }
-
-    .summary-totals {
-      border-top: 1px solid var(--border-color);
-      padding-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--slate-600);
-    }
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-    }
-    .discount-row {
-      color: var(--success-600);
-      font-weight: 600;
-    }
-    .grand-total {
-      border-top: 1px solid var(--slate-200);
-      padding-top: 12px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--slate-900);
-    }
-
-    @media (max-width: 840px) {
-      .checkout-grid {
-        grid-template-columns: 1fr;
+  styles: [
+    `
+      .checkout-page {
+        padding: 32px 24px 64px;
+        min-height: 80vh;
       }
+      .checkout-container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .checkout-nav {
+        margin-bottom: 24px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--slate-600);
+        transition: color 0.15s;
+      }
+      .back-link:hover {
+        color: var(--primary-600);
+      }
+
+      .empty-checkout {
+        text-align: center;
+        padding: 80px 24px;
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        border: 1px dashed var(--slate-300);
+      }
+      .empty-checkout h2 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--slate-900);
+        margin-bottom: 8px;
+      }
+      .empty-checkout p {
+        color: var(--slate-500);
+        margin-bottom: 24px;
+      }
+      .btn-return-shop {
+        display: inline-block;
+        background: var(--primary-600);
+        color: #ffffff;
+        font-weight: 600;
+        padding: 12px 24px;
+        border-radius: var(--radius-md);
+      }
+
+      .checkout-grid {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      /* Stepper */
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        background: #ffffff;
+        padding: 16px 24px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+      }
+      .step-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: opacity 0.2s;
+      }
+      .step-indicator.active {
+        opacity: 1;
+      }
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        background: var(--slate-200);
+        color: var(--slate-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+      }
+      .step-indicator.active .step-num {
+        background: var(--primary-600);
+        color: #ffffff;
+      }
+      .step-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--slate-800);
+      }
+      .step-line {
+        flex: 1;
+        height: 2px;
+        background: var(--slate-200);
+        margin: 0 12px;
+      }
+      .step-line.active {
+        background: var(--primary-600);
+      }
+
+      /* Checkout Card */
+      .checkout-card {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        padding: 32px;
+        box-shadow: var(--shadow-sm);
+      }
+      .card-header {
+        margin-bottom: 24px;
+      }
+      .card-header h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--slate-900);
+      }
+      .card-header p {
+        font-size: 0.88rem;
+        color: var(--slate-500);
+      }
+
       .form-grid {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
       }
       .full-width {
-        grid-column: span 1;
+        grid-column: span 2;
       }
-    }
-  `],
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form-group label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--slate-700);
+      }
+      .form-group input {
+        padding: 10px 14px;
+        border: 1px solid var(--slate-300);
+        border-radius: var(--radius-md);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .form-group input:focus {
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+
+      /* Speed options */
+      .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .speed-option {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid var(--slate-200);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .speed-option:hover {
+        border-color: var(--slate-300);
+        background: var(--slate-50);
+      }
+      .speed-option.selected {
+        border-color: var(--primary-600);
+        background: var(--primary-50);
+      }
+      .speed-info {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .speed-info strong {
+        font-size: 0.92rem;
+        color: var(--slate-800);
+      }
+
+      /* Review Box */
+      .review-box {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: var(--slate-50);
+        padding: 20px;
+        border-radius: var(--radius-md);
+        margin-bottom: 24px;
+        font-size: 0.88rem;
+      }
+      .review-summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .review-summary-row strong {
+        color: var(--slate-800);
+        min-width: 140px;
+      }
+      .review-summary-row span {
+        flex: 1;
+        color: var(--slate-600);
+      }
+      .link-edit {
+        color: var(--primary-600);
+        font-weight: 600;
+        font-size: 0.82rem;
+      }
+
+      .error-banner {
+        background: #fef2f2;
+        border-left: 4px solid var(--danger-500);
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        color: #b91c1c;
+        font-size: 0.88rem;
+        margin-bottom: 16px;
+      }
+
+      .step-actions {
+        margin-top: 24px;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .dual-actions {
+        justify-content: space-between;
+      }
+      .btn-next,
+      .btn-place-order {
+        background: var(--primary-600);
+        color: #ffffff;
+        padding: 12px 28px;
+        border-radius: var(--radius-md);
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.4);
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-next:hover,
+      .btn-place-order:hover:not(:disabled) {
+        background: var(--primary-700);
+      }
+      .btn-place-order:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-back {
+        background: var(--slate-100);
+        color: var(--slate-700);
+        padding: 12px 24px;
+        border-radius: var(--radius-md);
+        font-weight: 600;
+      }
+      .spinner-sm {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      /* Sidebar Summary */
+      .summary-card {
+        background: #ffffff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-color);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+      }
+      .summary-card h3 {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--slate-900);
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .summary-items {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+        padding-right: 4px;
+      }
+      .summary-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.85rem;
+      }
+      .summary-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+      }
+      .summary-item-info {
+        flex: 1;
+      }
+      .summary-item-info h5 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--slate-800);
+        line-height: 1.3;
+      }
+      .summary-item-qty {
+        font-size: 0.78rem;
+        color: var(--slate-500);
+      }
+      .summary-item-total {
+        font-weight: 700;
+        color: var(--slate-900);
+      }
+
+      .summary-totals {
+        border-top: 1px solid var(--border-color);
+        padding-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.88rem;
+        color: var(--slate-600);
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .discount-row {
+        color: var(--success-600);
+        font-weight: 600;
+      }
+      .grand-total {
+        border-top: 1px solid var(--slate-200);
+        padding-top: 12px;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--slate-900);
+      }
+
+      @media (max-width: 840px) {
+        .checkout-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .full-width {
+          grid-column: span 1;
+        }
+      }
+    `,
+  ],
 })
 export class CheckoutPageComponent implements OnInit {
   readonly currentStep = checkoutViews.currentStep.signal();

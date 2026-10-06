@@ -18,7 +18,8 @@ export class ProductsDataService {
       rating: 4.8,
       reviewCount: 342,
       category: 'Electronics',
-      imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
       stock: 18,
       isBestSeller: true,
       tags: ['audio', 'wireless', 'noise-cancelling', 'headphones'],
@@ -34,7 +35,8 @@ export class ProductsDataService {
           author: 'David Chen',
           rating: 5,
           date: '2026-09-15',
-          comment: 'Best noise cancellation I have experienced. Extremely comfortable on long flights.',
+          comment:
+            'Best noise cancellation I have experienced. Extremely comfortable on long flights.',
         },
         {
           id: 'r2',
@@ -56,7 +58,8 @@ export class ProductsDataService {
       rating: 4.6,
       reviewCount: 185,
       category: 'Electronics',
-      imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
       stock: 24,
       isNew: true,
       tags: ['smartwatch', 'fitness', 'wearable', 'waterproof'],
@@ -72,7 +75,8 @@ export class ProductsDataService {
           author: 'Marcus Vance',
           rating: 5,
           date: '2026-08-20',
-          comment: 'The battery easily lasts 10 days with heavy usage. Screen is gorgeous under bright sunlight.',
+          comment:
+            'The battery easily lasts 10 days with heavy usage. Screen is gorgeous under bright sunlight.',
         },
       ],
     },
@@ -87,7 +91,8 @@ export class ProductsDataService {
       rating: 4.9,
       reviewCount: 420,
       category: 'Electronics',
-      imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
       stock: 12,
       isBestSeller: true,
       tags: ['keyboard', 'mechanical', 'custom', 'desktop'],
@@ -117,7 +122,8 @@ export class ProductsDataService {
       rating: 4.7,
       reviewCount: 96,
       category: 'Fashion',
-      imageUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&auto=format&fit=crop&q=80',
       stock: 35,
       isNew: true,
       tags: ['apparel', 'hoodie', 'organic', 'comfort'],
@@ -148,7 +154,8 @@ export class ProductsDataService {
       rating: 4.5,
       reviewCount: 148,
       category: 'Fashion',
-      imageUrl: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
       stock: 14,
       tags: ['shoes', 'sneakers', 'leather', 'minimalist'],
       features: [
@@ -177,7 +184,8 @@ export class ProductsDataService {
       rating: 4.8,
       reviewCount: 210,
       category: 'Fashion',
-      imageUrl: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&auto=format&fit=crop&q=80',
       stock: 40,
       isBestSeller: true,
       tags: ['eyewear', 'sunglasses', 'polarized', 'summer'],
@@ -193,7 +201,8 @@ export class ProductsDataService {
           author: 'Sophia Turner',
           rating: 5,
           date: '2026-08-30',
-          comment: 'Lightweight on the bridge of the nose. Optical clarity is fantastic while driving.',
+          comment:
+            'Lightweight on the bridge of the nose. Optical clarity is fantastic while driving.',
         },
       ],
     },
@@ -207,7 +216,8 @@ export class ProductsDataService {
       rating: 4.9,
       reviewCount: 310,
       category: 'Home & Living',
-      imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80',
       stock: 22,
       tags: ['coffee', 'kitchen', 'ceramic', 'breakfast'],
       features: [
@@ -222,7 +232,8 @@ export class ProductsDataService {
           author: 'Kenji Sato',
           rating: 5,
           date: '2026-09-18',
-          comment: 'Produces the cleanest, brightest cups of single-origin beans. Beautiful countertop piece.',
+          comment:
+            'Produces the cleanest, brightest cups of single-origin beans. Beautiful countertop piece.',
         },
       ],
     },
@@ -237,7 +248,8 @@ export class ProductsDataService {
       rating: 4.6,
       reviewCount: 92,
       category: 'Home & Living',
-      imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&auto=format&fit=crop&q=80',
       stock: 19,
       tags: ['lighting', 'desk', 'workspace', 'home-office'],
       features: [
@@ -266,7 +278,8 @@ export class ProductsDataService {
       rating: 4.8,
       reviewCount: 114,
       category: 'Home & Living',
-      imageUrl: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&auto=format&fit=crop&q=80',
       stock: 16,
       tags: ['decor', 'blanket', 'wool', 'cozy'],
       features: [
@@ -296,7 +309,8 @@ export class ProductsDataService {
       rating: 4.9,
       reviewCount: 268,
       category: 'Wellness & Outdoor',
-      imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80',
       stock: 28,
       isBestSeller: true,
       tags: ['backpack', 'hiking', 'travel', 'outdoor'],
@@ -326,7 +340,8 @@ export class ProductsDataService {
       rating: 4.7,
       reviewCount: 160,
       category: 'Wellness & Outdoor',
-      imageUrl: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=800&auto=format&fit=crop&q=80',
       stock: 25,
       isNew: true,
       tags: ['yoga', 'fitness', 'wellness', 'eco-friendly'],
@@ -356,7 +371,8 @@ export class ProductsDataService {
       rating: 4.8,
       reviewCount: 520,
       category: 'Wellness & Outdoor',
-      imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&auto=format&fit=crop&q=80',
+      imageUrl:
+        'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&auto=format&fit=crop&q=80',
       stock: 55,
       isBestSeller: true,
       tags: ['bottle', 'water', 'hydration', 'outdoor'],
@@ -372,7 +388,8 @@ export class ProductsDataService {
           author: 'Jessica Lee',
           rating: 5,
           date: '2026-09-20',
-          comment: 'Left it inside a hot car all afternoon and ice was still floating. Indispensable!',
+          comment:
+            'Left it inside a hot car all afternoon and ice was still floating. Indispensable!',
         },
       ],
     },

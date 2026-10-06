@@ -1,9 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { checkoutState, checkoutViews } from './checkout.state';
-import {
-  fromCheckoutPage,
-  fromOrdersApi,
-} from './checkout.events';
+import { fromCheckoutPage, fromOrdersApi } from './checkout.events';
 import { Order } from '../../../core/models/order.model';
 
 describe('Checkout State (EVST)', () => {
@@ -31,10 +28,7 @@ describe('Checkout State (EVST)', () => {
     expect(s.shippingAddress.fullName).toBe('Alice Wonder');
     expect(s.shippingAddress.city).toBe('Portland');
 
-    s = checkoutState.reducer(
-      s,
-      fromCheckoutPage.shippingSpeedSelected({ speed: 'express' }),
-    );
+    s = checkoutState.reducer(s, fromCheckoutPage.shippingSpeedSelected({ speed: 'express' }));
     expect(s.shippingSpeed).toBe('express');
   });
 
@@ -58,10 +52,7 @@ describe('Checkout State (EVST)', () => {
       estimatedDelivery: 'Wed, Oct 7',
     };
 
-    s = checkoutState.reducer(
-      s,
-      fromOrdersApi.orderPlacedSuccess({ order: mockOrder }),
-    );
+    s = checkoutState.reducer(s, fromOrdersApi.orderPlacedSuccess({ order: mockOrder }));
     expect(s.isSubmitting).toBe(false);
     expect(s.latestOrder?.id).toBe('ORD-TEST123');
     expect(s.orders.length).toBe(1);

@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { tasks } from '@evst/store';
+import { task } from '@evst/store';
 import { of } from 'rxjs';
 import { map, mergeMap, switchMap, tap } from 'rxjs/operators';
 import { StorageService } from '../../../core/services/storage.service';
@@ -36,7 +36,7 @@ const VALID_PROMOS: Record<string, PromoCode> = {
   },
 };
 
-export const cartTasks = tasks((on) => ({
+export const cartTasks = task.handle((on) => ({
   restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
     pipe(map(() => fromCartStorage.loaded({ items: storage.getItem('novamart_cart', []) }))),
   ),

@@ -5,11 +5,7 @@ import {
   ShippingAddress,
   ShippingSpeed,
 } from '../../../core/models/order.model';
-import {
-  fromCheckoutPage,
-  fromOrderSuccessPage,
-  fromOrdersApi,
-} from './checkout.events';
+import { fromCheckoutPage, fromOrderSuccessPage, fromOrdersApi } from './checkout.events';
 
 interface CheckoutState {
   currentStep: number;
@@ -51,56 +47,57 @@ const initialState: CheckoutState = {
   orders: [],
 };
 
-export const checkoutState = state('checkout', initialState)
-  .on(fromCheckoutPage.enter, (current) => ({
+export const checkoutState = state('checkout', initialState).handle((on) => ({
+  initializeCheckout: on(fromCheckoutPage.enter, (current) => ({
     ...current,
     currentStep: 1,
     isSubmitting: false,
     submitError: null,
-  }))
-  .on(fromCheckoutPage.stepSelected, (current, { step }) => ({
+  })),
+  selectCheckoutStep: on(fromCheckoutPage.stepSelected, (current, { step }) => ({
     ...current,
     currentStep: step,
-  }))
-  .on(fromCheckoutPage.shippingInfoUpdated, (current, { address }) => ({
+  })),
+  updateShippingAddress: on(fromCheckoutPage.shippingInfoUpdated, (current, { address }) => ({
     ...current,
     shippingAddress: {
       ...current.shippingAddress,
       ...address,
     },
-  }))
-  .on(fromCheckoutPage.shippingSpeedSelected, (current, { speed }) => ({
+  })),
+  selectShippingSpeed: on(fromCheckoutPage.shippingSpeedSelected, (current, { speed }) => ({
     ...current,
     shippingSpeed: speed,
-  }))
-  .on(fromCheckoutPage.paymentDetailsUpdated, (current, { payment }) => ({
+  })),
+  updatePaymentDetails: on(fromCheckoutPage.paymentDetailsUpdated, (current, { payment }) => ({
     ...current,
     payment: {
       ...current.payment,
       ...payment,
     },
-  }))
-  .on(fromCheckoutPage.submitOrder, (current) => ({
+  })),
+  beginOrderSubmission: on(fromCheckoutPage.submitOrder, (current) => ({
     ...current,
     isSubmitting: true,
     submitError: null,
-  }))
-  .on(fromOrdersApi.orderPlacedSuccess, (current, { order }) => ({
+  })),
+  recordOrderSuccess: on(fromOrdersApi.orderPlacedSuccess, (current, { order }) => ({
     ...current,
     isSubmitting: false,
     submitError: null,
     latestOrder: order,
     orders: [order, ...current.orders],
     currentStep: 4,
-  }))
-  .on(fromOrdersApi.orderPlacedFailure, (current, { errorMsg }) => ({
+  })),
+  recordOrderFailure: on(fromOrdersApi.orderPlacedFailure, (current, { errorMsg }) => ({
     ...current,
     isSubmitting: false,
     submitError: errorMsg,
-  }))
-  .on(fromOrderSuccessPage.enter, (current, { orderId }) => ({
+  })),
+  restoreLatestOrder: on(fromOrderSuccessPage.enter, (current, { orderId }) => ({
     ...current,
     latestOrder: current.orders.find((o) => o.id === orderId) ?? current.latestOrder,
-  }));
+  })),
+}));
 
 export const checkoutViews = checkoutState.views;

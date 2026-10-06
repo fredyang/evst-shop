@@ -1,11 +1,6 @@
 import { state } from '@evst/store';
 import { Toast } from '../../../core/models/toast.model';
-import {
-  fromDrawer,
-  fromNavbar,
-  fromNotification,
-  fromToast,
-} from './ui.events';
+import { fromDrawer, fromNavbar, fromNotification, fromToast } from './ui.events';
 
 interface UiState {
   toasts: Toast[];
@@ -21,36 +16,40 @@ const initialState: UiState = {
   isMobileNavOpen: false,
 };
 
-export const uiState = state('ui', initialState)
-  .on(fromNavbar.openCartDrawer, (current) => ({
+export const uiState = state('ui', initialState).handle((on) => ({
+  openCartDrawer: on(fromNavbar.openCartDrawer, (current) => ({
     ...current,
     isCartDrawerOpen: true,
     isWishlistDrawerOpen: false,
-  }))
-  .on(fromNavbar.openWishlistDrawer, (current) => ({
+  })),
+  openWishlistDrawer: on(fromNavbar.openWishlistDrawer, (current) => ({
     ...current,
     isWishlistDrawerOpen: true,
     isCartDrawerOpen: false,
-  }))
-  .on(fromNavbar.toggleMobileMenu, (current) => ({
+  })),
+  toggleMobileMenu: on(fromNavbar.toggleMobileMenu, (current) => ({
     ...current,
     isMobileNavOpen: !current.isMobileNavOpen,
-  }))
-  .on(fromDrawer.closeCart, (current) => ({
+  })),
+  closeCartDrawer: on(fromDrawer.closeCart, (current) => ({
     ...current,
     isCartDrawerOpen: false,
-  }))
-  .on(fromDrawer.closeWishlist, (current) => ({
+  })),
+  closeWishlistDrawer: on(fromDrawer.closeWishlist, (current) => ({
     ...current,
     isWishlistDrawerOpen: false,
-  }))
-  .on(fromNotification.show, (current, { id, message, toastType = 'info', duration = 3000 }) => ({
-    ...current,
-    toasts: [...current.toasts, { id, message, type: toastType, duration }],
-  }))
-  .on(fromToast.dismiss, (current, { id }) => ({
+  })),
+  showToast: on(
+    fromNotification.show,
+    (current, { id, message, toastType = 'info', duration = 3000 }) => ({
+      ...current,
+      toasts: [...current.toasts, { id, message, type: toastType, duration }],
+    }),
+  ),
+  dismissToast: on(fromToast.dismiss, (current, { id }) => ({
     ...current,
     toasts: current.toasts.filter((t) => t.id !== id),
-  }));
+  })),
+}));
 
 export const uiViews = uiState.views;
