@@ -3,6 +3,7 @@ import { evst, view } from '@evst/ngrx-store';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { Product } from '../../../core/models/product.model';
 import { StorageService } from '../../../core/services/storage.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { fromAppShell } from '../../../app.events';
 import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
 import {
@@ -59,6 +60,26 @@ export const wishlistState = evst('wishlist', initialState)
       pipe(
         map(() => fromWishlistStorage.loaded({ items: storage.getItem('novamart_wishlist', []) })),
       ),
+    ),
+
+    notifyOnToggle: on(
+      fromProductCard.wishlistToggled,
+      fromProductDetailsModal.wishlistToggled,
+      (pipe, toast = inject(ToastService)) =>
+        pipe(
+          withLatestFrom(views.items.observable()),
+          tap(([{ product }, items]) => {
+            const isNowInWishlist = items.some((p) => p.id === product.id);
+            toast.show(
+              isNowInWishlist
+                ? `Saved "${product.name}" to wishlist`
+                : `Removed "${product.name}" from wishlist`,
+              isNowInWishlist ? 'success' : 'info',
+              2000,
+            );
+          }),
+        ),
+      { dispatch: false },
     ),
 
     saveWishlistStorage: on(

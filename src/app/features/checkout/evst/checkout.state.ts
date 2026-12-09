@@ -10,6 +10,7 @@ import {
   ShippingSpeed,
 } from '../../../core/models/order.model';
 import { CheckoutService } from '../../../core/services/checkout.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { cartViews } from '../../cart/evst/cart.state';
 import { fromCheckoutPage, fromOrderSuccessPage, fromOrdersApi } from './checkout.events';
 
@@ -156,12 +157,17 @@ export const checkoutState = evst('checkout', initialState).state((on) => ({
         ),
     ),
 
-    navigateOnOrderSuccess: on(
+    onOrderSuccess: on(
       fromOrdersApi.orderPlacedSuccess,
-      (pipe, router = inject(Router)) =>
+      (pipe, router = inject(Router), toast = inject(ToastService)) =>
         pipe(
           tap(({ order }) => {
             router.navigate(['/order-success', order.id]);
+            toast.show(
+              `Order #${order.id} confirmed! Thank you for shopping with us.`,
+              'success',
+              4000,
+            );
           }),
         ),
       { dispatch: false },

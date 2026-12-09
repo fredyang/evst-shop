@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 import { map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import { CartItem, PromoCode } from '../../../core/models/cart.model';
 import { StorageService } from '../../../core/services/storage.service';
+import { ToastService } from '../../../core/services/toast.service';
 import { fromAppShell } from '../../../app.events';
 import { fromCartDrawer, fromCartStorage, fromPromoValidation } from './cart.events';
 import { fromOrdersApi } from '../../checkout/evst/checkout.events';
@@ -182,6 +183,23 @@ export const cartState = evst('cart', initialState)
           return of(fromPromoValidation.promoApplied({ promo }));
         }),
       ),
+    ),
+
+    notifyOnAdd: on(
+      fromProductCard.addedToCart,
+      fromProductDetailsModal.addedToCart,
+      fromWishlistDrawer.itemMovedToCart,
+      (pipe, toast = inject(ToastService)) =>
+        pipe(
+          tap(({ product, quantity = 1 }) => {
+            toast.show(
+              `Added ${quantity > 1 ? `${quantity}x ` : ''}"${product.name}" to cart`,
+              'success',
+              2500,
+            );
+          }),
+        ),
+      { dispatch: false },
     ),
 
     saveToStorage: on(

@@ -1,7 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { uiViews } from '../../../features/ui/evst/ui.state';
-import { fromToast } from '../../../features/ui/evst/ui.events';
+import { ToastService } from '../../services/toast.service';
 
 @Component({
   selector: 'app-toast-container',
@@ -141,9 +140,11 @@ import { fromToast } from '../../../features/ui/evst/ui.events';
   ],
 })
 export class ToastContainerComponent {
-  readonly toasts = uiViews.toasts.signal();
+  private readonly toastService = inject(ToastService);
+
+  readonly toasts = this.toastService.toasts;
 
   dismiss(id: string): void {
-    fromToast.dismissed.publish({ id });
+    this.toastService.dismiss(id);
   }
 }

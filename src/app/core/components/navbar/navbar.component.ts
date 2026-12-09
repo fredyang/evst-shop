@@ -1,11 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { cartViews } from '../../../features/cart/evst/cart.state';
 import { wishlistViews } from '../../../features/wishlist/evst/wishlist.state';
 import { productsViews } from '../../../features/products/evst/products.state';
 import { fromNavbar } from '../../../features/ui/evst/ui.events';
-import { uiViews } from '../../../features/ui/evst/ui.state';
 import { ProductCategory } from '../../models/product.model';
 
 @Component({
@@ -416,7 +415,7 @@ export class NavbarComponent {
   readonly wishlistCount = wishlistViews.itemCount.signal();
   readonly searchQuery = productsViews.searchQuery.signal();
   readonly selectedCategory = productsViews.selectedCategory.signal();
-  readonly isMobileNavOpen = uiViews.isMobileNavOpen.signal();
+  readonly isMobileNavOpen = signal(false);
 
   readonly categories: ProductCategory[] = [
     'All',
@@ -451,7 +450,7 @@ export class NavbarComponent {
   }
 
   toggleMobileMenu(): void {
-    fromNavbar.mobileMenuToggled.publish();
+    this.isMobileNavOpen.update((open) => !open);
   }
 
   onLogoClick(): void {
