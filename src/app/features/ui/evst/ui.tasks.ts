@@ -1,8 +1,8 @@
-import { task } from '@evst/store';
+import { task } from '@evst/ngrx-store';
 import { mergeMap, timer, map } from 'rxjs';
 import { fromNotification, fromToast } from './ui.events';
 
-export const uiTasks = task.handle((on) => ({
+export const uiTasks = task((on) => ({
   autoDismiss: on(fromNotification.show, (pipe) =>
     pipe(
       mergeMap(({ id, duration = 3000 }) =>

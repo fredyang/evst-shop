@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { task } from '@evst/store';
+import { task } from '@evst/ngrx-store';
 import { of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { CheckoutService } from '../../../core/services/checkout.service';
@@ -10,7 +10,7 @@ import { fromNotification } from '../../ui/evst/ui.events';
 import { fromCheckoutPage, fromOrdersApi } from './checkout.events';
 import { checkoutViews } from './checkout.state';
 
-export const checkoutTasks = task.handle((on) => ({
+export const checkoutTasks = task((on) => ({
   processCheckout: on(fromCheckoutPage.submitOrder, (pipe, service = inject(CheckoutService)) =>
     pipe(
       switchMap(() => {

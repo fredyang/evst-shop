@@ -1,4 +1,4 @@
-import { state } from '@evst/store';
+import { evst } from '@evst/ngrx-store';
 import { Toast } from '../../../core/models/toast.model';
 import { fromDrawer, fromNavbar, fromNotification, fromToast } from './ui.events';
 
@@ -16,7 +16,7 @@ const initialState: UiState = {
   isMobileNavOpen: false,
 };
 
-export const uiState = state('ui', initialState).handle((on) => ({
+export const uiState = evst('ui', initialState).state((on) => ({
   openCartDrawer: on(fromNavbar.openCartDrawer, (current) => ({
     ...current,
     isCartDrawerOpen: true,

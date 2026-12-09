@@ -1,4 +1,4 @@
-import { state, view } from '@evst/store';
+import { evst, view } from '@evst/ngrx-store';
 import { Product, ProductCategory, ProductSortOption } from '../../../core/models/product.model';
 import { fromCatalogPage, fromProductFilter, fromProductsApi } from './products.events';
 import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
@@ -28,8 +28,8 @@ const initialState: ProductsState = {
   badgeFilter: 'all',
 };
 
-export const productsState = state('products', initialState)
-  .extraViews(
+export const productsState = evst('products', initialState)
+  .view(
     ({ items, selectedId, selectedCategory, sortOption, searchQuery, maxPrice, badgeFilter }) => ({
       selectedProduct: view(items, selectedId, (all, id) =>
         id ? (all.find((p) => p.id === id) ?? null) : null,
@@ -99,7 +99,7 @@ export const productsState = state('products', initialState)
       ),
     }),
   )
-  .handle((on) => ({
+  .state((on) => ({
     beginProductsLoading: on(fromCatalogPage.entered, fromCatalogPage.loadRetried, (current) => ({
       ...current,
       loading: current.items.length === 0,

@@ -1,4 +1,4 @@
-import { state } from '@evst/store';
+import { evst } from '@evst/ngrx-store';
 import {
   Order,
   PaymentDetails,
@@ -47,7 +47,7 @@ const initialState: CheckoutState = {
   orders: [],
 };
 
-export const checkoutState = state('checkout', initialState).handle((on) => ({
+export const checkoutState = evst('checkout', initialState).state((on) => ({
   initializeCheckout: on(fromCheckoutPage.enter, (current) => ({
     ...current,
     currentStep: 1,

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideEvst } from '@evst/store';
+import { provideEvstStore } from '@evst/ngrx-store';
 import { AppComponent } from './app.component';
 import { appBundle } from './app.bundle';
 
@@ -8,7 +8,7 @@ describe('AppComponent (EVST Shell)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
-      providers: [provideRouter([]), provideEvst({ devtools: false }), appBundle.provide()],
+      providers: [provideRouter([]), provideEvstStore({ devtools: false }), appBundle.provide()],
     }).compileComponents();
   });
 

@@ -1,5 +1,5 @@
 import { emptyProps, props } from '@ngrx/store';
-import { events } from '@evst/store';
+import { events } from '@evst/ngrx-store';
 import { Product } from '../../../core/models/product.model';
 
 /** Facts originating in the product-card and product-detail-modal UI boundaries. */

@@ -1,5 +1,5 @@
 import { emptyProps, props } from '@ngrx/store';
-import { events } from '@evst/store';
+import { events } from '@evst/ngrx-store';
 import { CartItem, PromoCode } from '../../../core/models/cart.model';
 
 export const fromCartDrawer = events('Cart Drawer', {

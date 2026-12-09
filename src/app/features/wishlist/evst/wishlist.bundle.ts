@@ -1,4 +1,4 @@
-import { bundle } from '@evst/store';
+import { bundle } from '@evst/ngrx-store';
 import { wishlistState } from './wishlist.state';
 import { wishlistTasks } from './wishlist.tasks';
 

@@ -1,4 +1,4 @@
-import { bundle } from '@evst/store';
+import { bundle } from '@evst/ngrx-store';
 import { checkoutState } from './checkout.state';
 import { checkoutTasks } from './checkout.tasks';
 

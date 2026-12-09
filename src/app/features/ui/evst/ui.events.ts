@@ -1,5 +1,5 @@
 import { emptyProps, props } from '@ngrx/store';
-import { events } from '@evst/store';
+import { events } from '@evst/ngrx-store';
 import { ToastType } from '../../../core/models/toast.model';
 import { ProductCategory } from '../../../core/models/product.model';
 

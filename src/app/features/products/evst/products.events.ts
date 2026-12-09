@@ -1,6 +1,6 @@
 import { emptyProps, props } from '@ngrx/store';
-import { events } from '@evst/store';
-import { Product, ProductCategory, ProductSortOption } from '../../../core/models/product.model';
+import { events } from '@evst/ngrx-store';
+import { Product, ProductSortOption } from '../../../core/models/product.model';
 
 export const fromCatalogPage = events('Catalog Page', {
   entered: emptyProps(),

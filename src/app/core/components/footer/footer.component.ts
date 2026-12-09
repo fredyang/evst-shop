@@ -139,12 +139,12 @@ import { CommonModule } from '@angular/common';
 
         <div class="footer-col">
           <h4>State Architecture</h4>
-          <p class="arch-note">Built using <code>&#64;evst/store</code>:</p>
+          <p class="arch-note">Built using <code>&#64;evst/ngrx-store</code>:</p>
           <ul class="arch-list">
             <li><span>Event:</span> <code>fromSource.publish()</code></li>
             <li><span>View:</span> <code>views.slice.signal()</code></li>
-            <li><span>State:</span> <code>state().handle().extraViews()</code></li>
-            <li><span>Task:</span> <code>task.handle((on) => (...))</code></li>
+            <li><span>State:</span> <code>evst().view().state()</code></li>
+            <li><span>Task:</span> <code>task((on) => (...))</code></li>
           </ul>
         </div>
       </div>
@@ -155,7 +155,7 @@ import { CommonModule } from '@angular/common';
           <p>&copy; 2026 NovaMart Inc. Built with Angular & EVST.</p>
           <div class="tech-tags">
             <span class="tech-tag">&#64;angular/core 22</span>
-            <span class="tech-tag">&#64;evst/store 0.1.0</span>
+            <span class="tech-tag">&#64;evst/ngrx-store 0.5.0</span>
             <span class="tech-tag">&#64;ngrx/store 22.0.1</span>
           </div>
         </div>

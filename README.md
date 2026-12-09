@@ -1,6 +1,6 @@
 # NovaMart — E-Commerce Application with Angular & EVST
 
-An e-commerce online shopping application built with **Angular 22** and **[EVST (`@evst/store`)](https://github.com/fredyang/evst)**, an event-driven facade for NgRx Store.
+An e-commerce online shopping application built with **Angular 22** and **[EVST (`@evst/ngrx-store`)](https://github.com/fredyang/evst)**, an event-driven facade for NgRx Store.
 
 ---
 
@@ -11,9 +11,9 @@ An e-commerce online shopping application built with **Angular 22** and **[EVST 
 | Concept   | Role                                                                                                                                                    | Example in NovaMart                                                  |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------- |
 | **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                      | `fromProductCard.addToCart.publish({ product })`                     |
-| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `state.views` or `view()`.                                         | `readonly cartCount = cartViews.itemCount.signal()`                  |
-| **State** | Handles events via pure state transitions and exposes Views. Created with `state().withViews().on()`.                                                   | `cartState.on(fromProductCard.addToCart, (current, payload) => ...)` |
-| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `tasks((on) => ...)`. | `on(fromCheckoutPage.submitOrder, (pipe) => ...)`                    |
+| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `evst().views` or `view()`.                                        | `readonly cartCount = cartViews.itemCount.signal()`                  |
+| **State** | Handles events via pure state transitions and exposes Views. Created with `evst().view().state()`.                                                      | `evst('cart', initialState).state((on) => ({ ... }))`                |
+| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `task((on) => ...)`.  | `on(fromCheckoutPage.submitOrder, (pipe) => ...)`                    |
 
 ---
 
@@ -83,7 +83,7 @@ src/app/
 │   └── ui/
 │       └── evst/                 # ui.events.ts, state.ts, tasks.ts, bundle.ts
 ├── app.bundle.ts                 # Combines all bundles with bundle(...)
-├── app.config.ts                 # provideEvst() and appBundle.provide()
+├── app.config.ts                 # provideEvstStore() and appBundle.provide()
 ├── app.routes.ts                 # Route definitions with View Transitions
 └── app.component.ts              # Root shell layout
 ```
@@ -109,12 +109,12 @@ export class ProductCardComponent {
 }
 ```
 
-### 2. Derived Views with `withViews()`
+### 2. Derived Views with `.view()`
 
 Derived data like `grandTotal` or `filteredProducts` are memoized selectors exposed as Views:
 
 ```ts
-export const cartState = state('cart', initialState).withViews(
+export const cartState = evst('cart', initialState).view(
   ({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
     grandTotal: view(subtotal, discountAmount, shippingFee, taxAmount, (sub, disc, ship, tax) =>
       Math.max(0, sub - disc + ship + tax),
@@ -128,8 +128,8 @@ export const cartState = state('cart', initialState).withViews(
 Tasks handle effects and map results into outcome events:
 
 ```ts
-export const productsTasks = tasks((on) => ({
-  loadProducts: on(fromProductsPage.enter, (pipe, service = inject(ProductsDataService)) =>
+export const productsTasks = task((on) => ({
+  loadProducts: on(fromCatalogPage.entered, (pipe, service = inject(ProductsDataService)) =>
     pipe(
       switchMap(() =>
         service.getProducts().pipe(

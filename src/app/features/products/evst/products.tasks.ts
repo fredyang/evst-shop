@@ -1,11 +1,11 @@
 import { inject } from '@angular/core';
-import { task } from '@evst/store';
+import { task } from '@evst/ngrx-store';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { ProductsDataService } from '../../../core/services/products-data.service';
 import { fromCatalogPage, fromProductsApi } from './products.events';
 
-export const productsTasks = task.handle((on) => ({
+export const productsTasks = task((on) => ({
   loadProducts: on(
     fromCatalogPage.entered,
     fromCatalogPage.loadRetried,

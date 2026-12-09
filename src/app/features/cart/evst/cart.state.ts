@@ -1,4 +1,4 @@
-import { state, view } from '@evst/store';
+import { evst, view } from '@evst/ngrx-store';
 import { CartItem, PromoCode } from '../../../core/models/cart.model';
 import { fromCartDrawer, fromCartStorage, fromCheckout, fromPromoValidation } from './cart.events';
 import {
@@ -19,8 +19,8 @@ const initialState: CartState = {
   promoError: null,
 };
 
-export const cartState = state('cart', initialState)
-  .extraViews(({ items, promo }) => ({
+export const cartState = evst('cart', initialState)
+  .view(({ items, promo }) => ({
     itemCount: view(items, (all) => all.reduce((acc, curr) => acc + curr.quantity, 0)),
 
     subtotal: view(items, (all) =>
@@ -55,8 +55,6 @@ export const cartState = state('cart', initialState)
       return Number((taxable * 0.08).toFixed(2));
     }),
 
-    freeShippingThreshold: view(items, () => 75),
-
     freeShippingProgress: view(items, (all) => {
       const sub = all.reduce((acc, curr) => acc + curr.product.price * curr.quantity, 0);
       return Math.min(100, Math.round((sub / 75) * 100));
@@ -67,12 +65,12 @@ export const cartState = state('cart', initialState)
       return Number(Math.max(0, 75 - sub).toFixed(2));
     }),
   }))
-  .extraViews(({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
+  .view(({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
     grandTotal: view(subtotal, discountAmount, shippingFee, taxAmount, (sub, disc, ship, tax) =>
       Number(Math.max(0, sub - disc + ship + tax).toFixed(2)),
     ),
   }))
-  .handle((on) => ({
+  .state((on) => ({
     addCartItem: on(
       fromProductCard.addToCart,
       fromProductDetailsModal.addToCart,

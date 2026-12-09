@@ -1,4 +1,4 @@
-import { bundle } from '@evst/store';
+import { bundle } from '@evst/ngrx-store';
 import { productsBundle } from './features/products/evst/products.bundle';
 import { cartBundle } from './features/cart/evst/cart.bundle';
 import { wishlistBundle } from './features/wishlist/evst/wishlist.bundle';

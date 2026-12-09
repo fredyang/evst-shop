@@ -1,4 +1,4 @@
-import { state, view } from '@evst/store';
+import { evst, view } from '@evst/ngrx-store';
 import { Product } from '../../../core/models/product.model';
 import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
 import {
@@ -14,12 +14,12 @@ const initialState: WishlistState = {
   items: [],
 };
 
-export const wishlistState = state('wishlist', initialState)
-  .extraViews(({ items }) => ({
+export const wishlistState = evst('wishlist', initialState)
+  .view(({ items }) => ({
     itemCount: view(items, (all) => all.length),
     itemIds: view(items, (all) => all.map((p) => p.id)),
   }))
-  .handle((on) => ({
+  .state((on) => ({
     toggleWishlistItem: on(
       fromProductCard.wishlistToggled,
       fromProductDetailsModal.wishlistToggled,

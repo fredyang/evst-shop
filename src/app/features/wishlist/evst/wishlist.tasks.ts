@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { task } from '@evst/store';
+import { task } from '@evst/ngrx-store';
 import { map, tap } from 'rxjs/operators';
 import { StorageService } from '../../../core/services/storage.service';
 import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
@@ -11,7 +11,7 @@ import { fromNotification } from '../../ui/evst/ui.events';
 import { wishlistViews } from './wishlist.state';
 import { fromAppShell } from '../../../app.events';
 
-export const wishlistTasks = task.handle((on) => ({
+export const wishlistTasks = task((on) => ({
   restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
     pipe(
       map(() => fromWishlistStorage.loaded({ items: storage.getItem('novamart_wishlist', []) })),
