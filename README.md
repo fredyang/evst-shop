@@ -8,12 +8,12 @@ An e-commerce online shopping application built with **Angular 22** and **[EVST 
 
 **EVST** organizes feature code around four clear concepts:
 
-| Concept   | Role                                                                                                                                                    | Example in NovaMart                                                  |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------- |
-| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                      | `fromProductCard.addedToCart.publish({ product, quantity: 1 })`      |
-| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `evst().views` or `view()`.                                        | `readonly cartCount = cartViews.itemCount.signal()`                  |
-| **State** | Handles events via pure state transitions and exposes Views. Created with `evst().view().state()`.                                                      | `evst('cart', initialState).state((on) => ({ ... }))`                |
-| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `evst().task((on, views) => ...)`. | `on(fromCheckoutPage.orderSubmitted, (pipe) => ...)` |
+| Concept   | Role                                                                                                                                                                 | Example in NovaMart                                             |
+| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                                   | `fromProductCard.addedToCart.publish({ product, quantity: 1 })` |
+| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `evst().views` or `view()`.                                                     | `readonly cartCount = cartViews.itemCount.signal()`             |
+| **State** | Handles events via pure state transitions and exposes Views. Created with `evst().view().state()`.                                                                   | `evst('cart', initialState).state((on) => ({ ... }))`           |
+| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `evst().task((on, views) => ...)`. | `on(fromCheckoutPage.orderSubmitted, (pipe) => ...)`            |
 
 ---
 
@@ -129,7 +129,7 @@ Tasks handle effects and map results into outcome events:
 
 ```ts
 export const productsState = evst('products', initialState)
-  .state((on) => ({ /* ... */ }))
+  .state((on) => ({/* ... */}))
   .task((on) => ({
     loadProducts: on(fromCatalogPage.entered, (pipe, service = inject(ProductsDataService)) =>
       pipe(

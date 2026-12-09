@@ -54,58 +54,59 @@ const initialState: CheckoutState = {
   orders: [],
 };
 
-export const checkoutState = evst('checkout', initialState).state((on) => ({
-  initializeCheckout: on(fromCheckoutPage.entered, (current) => ({
-    ...current,
-    currentStep: 1,
-    isSubmitting: false,
-    submitError: null,
-  })),
-  selectCheckoutStep: on(fromCheckoutPage.stepSelected, (current, { step }) => ({
-    ...current,
-    currentStep: step,
-  })),
-  updateShippingAddress: on(fromCheckoutPage.shippingInfoUpdated, (current, { address }) => ({
-    ...current,
-    shippingAddress: {
-      ...current.shippingAddress,
-      ...address,
-    },
-  })),
-  selectShippingSpeed: on(fromCheckoutPage.shippingSpeedSelected, (current, { speed }) => ({
-    ...current,
-    shippingSpeed: speed,
-  })),
-  updatePaymentDetails: on(fromCheckoutPage.paymentDetailsUpdated, (current, { payment }) => ({
-    ...current,
-    payment: {
-      ...current.payment,
-      ...payment,
-    },
-  })),
-  beginOrderSubmission: on(fromCheckoutPage.orderSubmitted, (current) => ({
-    ...current,
-    isSubmitting: true,
-    submitError: null,
-  })),
-  recordOrderSuccess: on(fromOrdersApi.orderPlacedSuccess, (current, { order }) => ({
-    ...current,
-    isSubmitting: false,
-    submitError: null,
-    latestOrder: order,
-    orders: [order, ...current.orders],
-    currentStep: 4,
-  })),
-  recordOrderFailure: on(fromOrdersApi.orderPlacedFailure, (current, { errorMsg }) => ({
-    ...current,
-    isSubmitting: false,
-    submitError: errorMsg,
-  })),
-  restoreLatestOrder: on(fromOrderSuccessPage.entered, (current, { orderId }) => ({
-    ...current,
-    latestOrder: current.orders.find((o) => o.id === orderId) ?? current.latestOrder,
-  })),
-}))
+export const checkoutState = evst('checkout', initialState)
+  .state((on) => ({
+    initializeCheckout: on(fromCheckoutPage.entered, (current) => ({
+      ...current,
+      currentStep: 1,
+      isSubmitting: false,
+      submitError: null,
+    })),
+    selectCheckoutStep: on(fromCheckoutPage.stepSelected, (current, { step }) => ({
+      ...current,
+      currentStep: step,
+    })),
+    updateShippingAddress: on(fromCheckoutPage.shippingInfoUpdated, (current, { address }) => ({
+      ...current,
+      shippingAddress: {
+        ...current.shippingAddress,
+        ...address,
+      },
+    })),
+    selectShippingSpeed: on(fromCheckoutPage.shippingSpeedSelected, (current, { speed }) => ({
+      ...current,
+      shippingSpeed: speed,
+    })),
+    updatePaymentDetails: on(fromCheckoutPage.paymentDetailsUpdated, (current, { payment }) => ({
+      ...current,
+      payment: {
+        ...current.payment,
+        ...payment,
+      },
+    })),
+    beginOrderSubmission: on(fromCheckoutPage.orderSubmitted, (current) => ({
+      ...current,
+      isSubmitting: true,
+      submitError: null,
+    })),
+    recordOrderSuccess: on(fromOrdersApi.orderPlacedSuccess, (current, { order }) => ({
+      ...current,
+      isSubmitting: false,
+      submitError: null,
+      latestOrder: order,
+      orders: [order, ...current.orders],
+      currentStep: 4,
+    })),
+    recordOrderFailure: on(fromOrdersApi.orderPlacedFailure, (current, { errorMsg }) => ({
+      ...current,
+      isSubmitting: false,
+      submitError: errorMsg,
+    })),
+    restoreLatestOrder: on(fromOrderSuccessPage.entered, (current, { orderId }) => ({
+      ...current,
+      latestOrder: current.orders.find((o) => o.id === orderId) ?? current.latestOrder,
+    })),
+  }))
   .task((on, views) => ({
     processCheckout: on(
       fromCheckoutPage.orderSubmitted,
@@ -121,15 +122,22 @@ export const checkoutState = evst('checkout', initialState).state((on) => ({
             views.shippingSpeed.observable(),
           ),
           switchMap(
-            ([, items, subtotal, discount, baseShippingFee, tax, shippingAddress, shippingSpeed]) => {
+            ([
+              ,
+              items,
+              subtotal,
+              discount,
+              baseShippingFee,
+              tax,
+              shippingAddress,
+              shippingSpeed,
+            ]) => {
               // Adjust shipping fee based on speed
               let shippingFee = baseShippingFee;
               if (shippingSpeed === 'express') shippingFee += 9.99;
               if (shippingSpeed === 'overnight') shippingFee += 18.99;
 
-              const total = Number(
-                Math.max(0, subtotal - discount + shippingFee + tax).toFixed(2),
-              );
+              const total = Number(Math.max(0, subtotal - discount + shippingFee + tax).toFixed(2));
 
               return service
                 .processOrder({
