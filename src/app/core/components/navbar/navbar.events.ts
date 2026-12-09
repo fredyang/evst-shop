@@ -1,6 +1,6 @@
 import { emptyProps, props } from '@ngrx/store';
 import { events } from '@evst/ngrx-store';
-import { ProductCategory } from '../../../core/models/product.model';
+import { ProductCategory } from '../../models/product.model';
 
 export const fromNavbar = events('Navbar', {
   cartDrawerOpened: emptyProps(),

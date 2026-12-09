@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { cartViews } from '../../evst/cart.state';
 import { fromCartDrawer } from '../../evst/cart.events';
-import { uiViews } from '../../../ui/evst/ui.state';
 
 @Component({
   selector: 'app-cart-drawer',
@@ -542,7 +541,7 @@ import { uiViews } from '../../../ui/evst/ui.state';
   ],
 })
 export class CartDrawerComponent {
-  readonly isOpen = uiViews.isCartDrawerOpen.signal();
+  readonly isOpen = cartViews.isDrawerOpen.signal();
   readonly items = cartViews.items.signal();
   readonly itemCount = cartViews.itemCount.signal();
   readonly subtotal = cartViews.subtotal.signal();

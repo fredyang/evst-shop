@@ -5,6 +5,7 @@ import { Product } from '../../../core/models/product.model';
 import { StorageService } from '../../../core/services/storage.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { fromAppShell } from '../../../app.events';
+import { fromNavbar } from '../../../core/components/navbar/navbar.events';
 import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
 import {
   fromProductCard,
@@ -13,10 +14,12 @@ import {
 
 interface WishlistState {
   items: Product[];
+  isDrawerOpen: boolean;
 }
 
 const initialState: WishlistState = {
   items: [],
+  isDrawerOpen: false,
 };
 
 export const wishlistState = evst('wishlist', initialState)
@@ -53,6 +56,14 @@ export const wishlistState = evst('wishlist', initialState)
     restoreWishlist: on(fromWishlistStorage.loaded, (current, { items }) => ({
       ...current,
       items,
+    })),
+    openDrawer: on(fromNavbar.wishlistDrawerOpened, (current) => ({
+      ...current,
+      isDrawerOpen: true,
+    })),
+    closeDrawer: on(fromWishlistDrawer.closed, fromNavbar.cartDrawerOpened, (current) => ({
+      ...current,
+      isDrawerOpen: false,
     })),
   }))
   .task((on, views) => ({

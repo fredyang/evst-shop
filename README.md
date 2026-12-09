@@ -77,11 +77,9 @@ src/app/
 │   ├── wishlist/
 │   │   ├── evst/                 # wishlist.events.ts, wishlist.state.ts
 │   │   └── components/           # wishlist-drawer
-│   ├── checkout/
-│   │   ├── evst/                 # checkout.events.ts, checkout.state.ts
-│   │   └── pages/                # checkout-page, order-success-page
-│   └── ui/
-│       └── evst/                 # ui.events.ts, ui.state.ts
+│   └── checkout/
+│       ├── evst/                 # checkout.events.ts, checkout.state.ts
+│       └── pages/                # checkout-page, order-success-page
 ├── app.bundle.ts                 # Combines all bundles with bundle(...)
 ├── app.config.ts                 # provideEvstStore() and appBundle.provide()
 ├── app.routes.ts                 # Route definitions with View Transitions

@@ -6,6 +6,7 @@ import { CartItem, PromoCode } from '../../../core/models/cart.model';
 import { StorageService } from '../../../core/services/storage.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { fromAppShell } from '../../../app.events';
+import { fromNavbar } from '../../../core/components/navbar/navbar.events';
 import { fromCartDrawer, fromCartStorage, fromPromoValidation } from './cart.events';
 import { fromOrdersApi } from '../../checkout/evst/checkout.events';
 import {
@@ -18,6 +19,7 @@ interface CartState {
   items: CartItem[];
   promo: PromoCode | null;
   promoError: string | null;
+  isDrawerOpen: boolean;
 }
 
 const VALID_PROMOS: Record<string, PromoCode> = {
@@ -46,6 +48,7 @@ const initialState: CartState = {
   items: [],
   promo: null,
   promoError: null,
+  isDrawerOpen: false,
 };
 
 export const cartState = evst('cart', initialState)
@@ -161,6 +164,14 @@ export const cartState = evst('cart', initialState)
       ...current,
       promo: null,
       promoError: null,
+    })),
+    openDrawer: on(fromNavbar.cartDrawerOpened, (current) => ({
+      ...current,
+      isDrawerOpen: true,
+    })),
+    closeDrawer: on(fromCartDrawer.closed, fromNavbar.wishlistDrawerOpened, (current) => ({
+      ...current,
+      isDrawerOpen: false,
     })),
   }))
   .task((on, views) => ({

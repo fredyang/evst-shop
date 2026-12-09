@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { wishlistViews } from '../../evst/wishlist.state';
 import { fromWishlistDrawer } from '../../evst/wishlist.events';
-import { uiViews } from '../../../ui/evst/ui.state';
 import { Product } from '../../../../core/models/product.model';
 
 @Component({
@@ -297,7 +296,7 @@ import { Product } from '../../../../core/models/product.model';
   ],
 })
 export class WishlistDrawerComponent {
-  readonly isOpen = uiViews.isWishlistDrawerOpen.signal();
+  readonly isOpen = wishlistViews.isDrawerOpen.signal();
   readonly items = wishlistViews.items.signal();
 
   closeDrawer(): void {

@@ -6,7 +6,7 @@ import { Product, ProductCategory, ProductSortOption } from '../../../core/model
 import { ProductsDataService } from '../../../core/services/products-data.service';
 import { fromCatalogPage, fromProductFilter, fromProductsApi } from './products.events';
 import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
-import { fromNavbar } from '../../ui/evst/ui.events';
+import { fromNavbar } from '../../../core/components/navbar/navbar.events';
 
 interface ProductsState {
   items: Product[];

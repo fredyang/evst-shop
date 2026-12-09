@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { productsState } from './products.state';
 import { fromProductsApi } from './products.events';
-import { fromNavbar } from '../../ui/evst/ui.events';
+import { fromNavbar } from '../../../core/components/navbar/navbar.events';
 import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
 import { Product } from '../../../core/models/product.model';
 

@@ -4,7 +4,7 @@ import { Router, RouterModule } from '@angular/router';
 import { cartViews } from '../../../features/cart/evst/cart.state';
 import { wishlistViews } from '../../../features/wishlist/evst/wishlist.state';
 import { productsViews } from '../../../features/products/evst/products.state';
-import { fromNavbar } from '../../../features/ui/evst/ui.events';
+import { fromNavbar } from './navbar.events';
 import { ProductCategory } from '../../models/product.model';
 
 @Component({
