@@ -1,14 +1,14 @@
 import { bundle } from '@evst/ngrx-store';
-import { productsBundle } from './features/products/evst/products.bundle';
-import { cartBundle } from './features/cart/evst/cart.bundle';
-import { wishlistBundle } from './features/wishlist/evst/wishlist.bundle';
-import { checkoutBundle } from './features/checkout/evst/checkout.bundle';
-import { uiBundle } from './features/ui/evst/ui.bundle';
+import { productsState } from './features/products/evst/products.state';
+import { cartState } from './features/cart/evst/cart.state';
+import { wishlistState } from './features/wishlist/evst/wishlist.state';
+import { checkoutState } from './features/checkout/evst/checkout.state';
+import { uiState } from './features/ui/evst/ui.state';
 
 export const appBundle = bundle(
-  productsBundle,
-  cartBundle,
-  wishlistBundle,
-  checkoutBundle,
-  uiBundle,
+  productsState,
+  cartState,
+  wishlistState,
+  checkoutState,
+  uiState,
 );

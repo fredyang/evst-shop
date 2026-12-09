@@ -837,7 +837,7 @@ export class CheckoutPageComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    fromCheckoutPage.enter.publish();
+    fromCheckoutPage.entered.publish();
   }
 
   setStep(step: number): void {
@@ -861,6 +861,6 @@ export class CheckoutPageComponent implements OnInit {
   }
 
   placeOrder(): void {
-    fromCheckoutPage.submitOrder.publish();
+    fromCheckoutPage.orderSubmitted.publish();
   }
 }

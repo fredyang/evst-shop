@@ -443,15 +443,15 @@ export class NavbarComponent {
   }
 
   openCart(): void {
-    fromNavbar.openCartDrawer.publish();
+    fromNavbar.cartDrawerOpened.publish();
   }
 
   openWishlist(): void {
-    fromNavbar.openWishlistDrawer.publish();
+    fromNavbar.wishlistDrawerOpened.publish();
   }
 
   toggleMobileMenu(): void {
-    fromNavbar.toggleMobileMenu.publish();
+    fromNavbar.mobileMenuToggled.publish();
   }
 
   onLogoClick(): void {

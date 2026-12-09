@@ -144,6 +144,6 @@ export class ToastContainerComponent {
   readonly toasts = uiViews.toasts.signal();
 
   dismiss(id: string): void {
-    fromToast.dismiss.publish({ id });
+    fromToast.dismissed.publish({ id });
   }
 }

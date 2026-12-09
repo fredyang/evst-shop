@@ -1,5 +1,9 @@
+import { inject } from '@angular/core';
 import { evst, view } from '@evst/ngrx-store';
+import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { Product } from '../../../core/models/product.model';
+import { StorageService } from '../../../core/services/storage.service';
+import { fromAppShell } from '../../../app.events';
 import { fromWishlistDrawer, fromWishlistStorage } from './wishlist.events';
 import {
   fromProductCard,
@@ -49,6 +53,29 @@ export const wishlistState = evst('wishlist', initialState)
       ...current,
       items,
     })),
+  }))
+  .task((on, views) => ({
+    restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
+      pipe(
+        map(() => fromWishlistStorage.loaded({ items: storage.getItem('novamart_wishlist', []) })),
+      ),
+    ),
+
+    saveWishlistStorage: on(
+      fromProductCard.wishlistToggled,
+      fromProductDetailsModal.wishlistToggled,
+      fromWishlistDrawer.itemRemoved,
+      fromWishlistDrawer.itemMovedToCart,
+      fromWishlistDrawer.cleared,
+      (pipe, storage = inject(StorageService)) =>
+        pipe(
+          withLatestFrom(views.items.observable()),
+          tap(([, items]) => {
+            storage.setItem('novamart_wishlist', items);
+          }),
+        ),
+      { dispatch: false },
+    ),
   }));
 
 export const wishlistViews = wishlistState.views;

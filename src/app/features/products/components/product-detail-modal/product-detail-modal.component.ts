@@ -524,7 +524,7 @@ export class ProductDetailModalComponent {
   }
 
   addToCart(prod: any): void {
-    fromProductDetailsModal.addToCart.publish({ product: prod, quantity: this.qty() });
+    fromProductDetailsModal.addedToCart.publish({ product: prod, quantity: this.qty() });
     this.closeModal();
   }
 

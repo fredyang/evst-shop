@@ -1,10 +1,16 @@
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { evst } from '@evst/ngrx-store';
+import { of } from 'rxjs';
+import { catchError, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import {
   Order,
   PaymentDetails,
   ShippingAddress,
   ShippingSpeed,
 } from '../../../core/models/order.model';
+import { CheckoutService } from '../../../core/services/checkout.service';
+import { cartViews } from '../../cart/evst/cart.state';
 import { fromCheckoutPage, fromOrderSuccessPage, fromOrdersApi } from './checkout.events';
 
 interface CheckoutState {
@@ -48,7 +54,7 @@ const initialState: CheckoutState = {
 };
 
 export const checkoutState = evst('checkout', initialState).state((on) => ({
-  initializeCheckout: on(fromCheckoutPage.enter, (current) => ({
+  initializeCheckout: on(fromCheckoutPage.entered, (current) => ({
     ...current,
     currentStep: 1,
     isSubmitting: false,
@@ -76,7 +82,7 @@ export const checkoutState = evst('checkout', initialState).state((on) => ({
       ...payment,
     },
   })),
-  beginOrderSubmission: on(fromCheckoutPage.submitOrder, (current) => ({
+  beginOrderSubmission: on(fromCheckoutPage.orderSubmitted, (current) => ({
     ...current,
     isSubmitting: true,
     submitError: null,
@@ -94,10 +100,72 @@ export const checkoutState = evst('checkout', initialState).state((on) => ({
     isSubmitting: false,
     submitError: errorMsg,
   })),
-  restoreLatestOrder: on(fromOrderSuccessPage.enter, (current, { orderId }) => ({
+  restoreLatestOrder: on(fromOrderSuccessPage.entered, (current, { orderId }) => ({
     ...current,
     latestOrder: current.orders.find((o) => o.id === orderId) ?? current.latestOrder,
   })),
-}));
+}))
+  .task((on, views) => ({
+    processCheckout: on(
+      fromCheckoutPage.orderSubmitted,
+      (pipe, service = inject(CheckoutService)) =>
+        pipe(
+          withLatestFrom(
+            cartViews.items.observable(),
+            cartViews.subtotal.observable(),
+            cartViews.discountAmount.observable(),
+            cartViews.shippingFee.observable(),
+            cartViews.taxAmount.observable(),
+            views.shippingAddress.observable(),
+            views.shippingSpeed.observable(),
+          ),
+          switchMap(
+            ([, items, subtotal, discount, baseShippingFee, tax, shippingAddress, shippingSpeed]) => {
+              // Adjust shipping fee based on speed
+              let shippingFee = baseShippingFee;
+              if (shippingSpeed === 'express') shippingFee += 9.99;
+              if (shippingSpeed === 'overnight') shippingFee += 18.99;
+
+              const total = Number(
+                Math.max(0, subtotal - discount + shippingFee + tax).toFixed(2),
+              );
+
+              return service
+                .processOrder({
+                  items,
+                  shippingAddress,
+                  shippingSpeed,
+                  subtotal,
+                  discount,
+                  shippingFee,
+                  tax,
+                  total,
+                })
+                .pipe(
+                  map((order) => fromOrdersApi.orderPlacedSuccess({ order })),
+                  catchError((err) =>
+                    of(
+                      fromOrdersApi.orderPlacedFailure({
+                        errorMsg: err?.message ?? 'Checkout failed. Please try again.',
+                      }),
+                    ),
+                  ),
+                );
+            },
+          ),
+        ),
+    ),
+
+    navigateOnOrderSuccess: on(
+      fromOrdersApi.orderPlacedSuccess,
+      (pipe, router = inject(Router)) =>
+        pipe(
+          tap(({ order }) => {
+            router.navigate(['/order-success', order.id]);
+          }),
+        ),
+      { dispatch: false },
+    ),
+  }));
 
 export const checkoutViews = checkoutState.views;

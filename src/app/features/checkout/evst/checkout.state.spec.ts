@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkoutState, checkoutViews } from './checkout.state';
+import { checkoutState } from './checkout.state';
 import { fromCheckoutPage, fromOrdersApi } from './checkout.events';
 import { Order } from '../../../core/models/order.model';
 
@@ -34,7 +34,7 @@ describe('Checkout State (EVST)', () => {
 
   it('should record order on orderPlacedSuccess', () => {
     let s = checkoutState.reducer(undefined, { type: 'INIT' });
-    s = checkoutState.reducer(s, fromCheckoutPage.submitOrder());
+    s = checkoutState.reducer(s, fromCheckoutPage.orderSubmitted());
     expect(s.isSubmitting).toBe(true);
 
     const mockOrder: Order = {

@@ -8,12 +8,12 @@ import {
 } from '../../../core/models/order.model';
 
 export const fromCheckoutPage = events('Checkout Page', {
-  enter: emptyProps(),
+  entered: emptyProps(),
   stepSelected: props<{ step: number }>(),
   shippingInfoUpdated: props<{ address: Partial<ShippingAddress> }>(),
   shippingSpeedSelected: props<{ speed: ShippingSpeed }>(),
   paymentDetailsUpdated: props<{ payment: Partial<PaymentDetails> }>(),
-  submitOrder: emptyProps(),
+  orderSubmitted: emptyProps(),
 });
 
 export const fromOrdersApi = events('Orders API', {
@@ -22,5 +22,5 @@ export const fromOrdersApi = events('Orders API', {
 });
 
 export const fromOrderSuccessPage = events('Order Success Page', {
-  enter: props<{ orderId: string }>(),
+  entered: props<{ orderId: string }>(),
 });

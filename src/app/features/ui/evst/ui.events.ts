@@ -4,9 +4,9 @@ import { ToastType } from '../../../core/models/toast.model';
 import { ProductCategory } from '../../../core/models/product.model';
 
 export const fromNavbar = events('Navbar', {
-  toggleMobileMenu: emptyProps(),
-  openCartDrawer: emptyProps(),
-  openWishlistDrawer: emptyProps(),
+  mobileMenuToggled: emptyProps(),
+  cartDrawerOpened: emptyProps(),
+  wishlistDrawerOpened: emptyProps(),
   categorySelected: props<{ category: ProductCategory }>(),
   searchQueryChanged: props<{ query: string }>(),
   searchCleared: emptyProps(),
@@ -14,14 +14,10 @@ export const fromNavbar = events('Navbar', {
 });
 
 export const fromToast = events('Toast', {
-  dismiss: props<{ id: string }>(),
+  dismissed: props<{ id: string }>(),
 });
 
-export const fromNotification = events('Notification', {
-  show: props<{ id: string; message: string; toastType?: ToastType; duration?: number }>(),
-});
-
-export const fromDrawer = events('Drawer', {
-  closeCart: emptyProps(),
-  closeWishlist: emptyProps(),
+export const fromToastScheduler = events('Toast Scheduler', {
+  queued: props<{ id: string; message: string; toastType?: ToastType; duration?: number }>(),
+  expired: props<{ id: string }>(),
 });

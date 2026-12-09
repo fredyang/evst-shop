@@ -1,5 +1,9 @@
+import { inject } from '@angular/core';
 import { evst, view } from '@evst/ngrx-store';
+import { of } from 'rxjs';
+import { catchError, map, switchMap } from 'rxjs/operators';
 import { Product, ProductCategory, ProductSortOption } from '../../../core/models/product.model';
+import { ProductsDataService } from '../../../core/services/products-data.service';
 import { fromCatalogPage, fromProductFilter, fromProductsApi } from './products.events';
 import { fromProductCard, fromProductDetailsModal } from './product-interaction.events';
 import { fromNavbar } from '../../ui/evst/ui.events';
@@ -152,6 +156,27 @@ export const productsState = evst('products', initialState)
       maxPrice: 300,
       badgeFilter: 'all',
     })),
+  }))
+  .task((on) => ({
+    loadProducts: on(
+      fromCatalogPage.entered,
+      fromCatalogPage.loadRetried,
+      (pipe, service = inject(ProductsDataService)) =>
+        pipe(
+          switchMap(() =>
+            service.getProducts().pipe(
+              map((products) => fromProductsApi.loadedSuccess({ products })),
+              catchError((err) =>
+                of(
+                  fromProductsApi.loadedFailure({
+                    errorMsg: err?.message ?? 'Failed to load catalog',
+                  }),
+                ),
+              ),
+            ),
+          ),
+        ),
+    ),
   }));
 
 export const productsViews = productsState.views;

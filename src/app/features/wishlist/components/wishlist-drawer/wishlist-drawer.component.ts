@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { wishlistViews } from '../../evst/wishlist.state';
 import { fromWishlistDrawer } from '../../evst/wishlist.events';
 import { uiViews } from '../../../ui/evst/ui.state';
-import { fromDrawer } from '../../../ui/evst/ui.events';
 import { Product } from '../../../../core/models/product.model';
 
 @Component({
@@ -302,7 +301,7 @@ export class WishlistDrawerComponent {
   readonly items = wishlistViews.items.signal();
 
   closeDrawer(): void {
-    fromDrawer.closeWishlist.publish();
+    fromWishlistDrawer.closed.publish();
   }
 
   removeItem(productId: string): void {

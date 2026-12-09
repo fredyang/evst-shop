@@ -6,6 +6,7 @@ export const fromWishlistDrawer = events('Wishlist Drawer', {
   itemRemoved: props<{ productId: string }>(),
   itemMovedToCart: props<{ product: Product; quantity: number }>(),
   cleared: emptyProps(),
+  closed: emptyProps(),
 });
 
 export const fromWishlistStorage = events('Wishlist Storage', {

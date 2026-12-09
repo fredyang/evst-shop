@@ -385,7 +385,7 @@ export class OrderSuccessPageComponent implements OnInit {
   ngOnInit(): void {
     const orderId = this.route.snapshot.paramMap.get('id') ?? '';
     if (orderId) {
-      fromOrderSuccessPage.enter.publish({ orderId });
+      fromOrderSuccessPage.entered.publish({ orderId });
     }
   }
 }

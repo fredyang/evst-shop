@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { cartViews } from '../../evst/cart.state';
 import { fromCartDrawer } from '../../evst/cart.events';
 import { uiViews } from '../../../ui/evst/ui.state';
-import { fromDrawer } from '../../../ui/evst/ui.events';
 
 @Component({
   selector: 'app-cart-drawer',
@@ -561,34 +560,34 @@ export class CartDrawerComponent {
   constructor(private router: Router) {}
 
   closeDrawer(): void {
-    fromDrawer.closeCart.publish();
+    fromCartDrawer.closed.publish();
   }
 
   increment(productId: string): void {
-    fromCartDrawer.incrementQuantity.publish({ productId });
+    fromCartDrawer.quantityIncremented.publish({ productId });
   }
 
   decrement(productId: string): void {
-    fromCartDrawer.decrementQuantity.publish({ productId });
+    fromCartDrawer.quantityDecremented.publish({ productId });
   }
 
   removeItem(productId: string): void {
-    fromCartDrawer.removeItem.publish({ productId });
+    fromCartDrawer.itemRemoved.publish({ productId });
   }
 
   clearCart(): void {
-    fromCartDrawer.clearCart.publish();
+    fromCartDrawer.cleared.publish();
   }
 
   applyPromo(): void {
     if (this.enteredPromo.trim()) {
-      fromCartDrawer.applyPromoCode.publish({ code: this.enteredPromo });
+      fromCartDrawer.promoCodeSubmitted.publish({ code: this.enteredPromo });
       this.enteredPromo = '';
     }
   }
 
   removePromo(): void {
-    fromCartDrawer.removePromoCode.publish();
+    fromCartDrawer.promoCodeRemoved.publish();
   }
 
   goToCheckout(): void {

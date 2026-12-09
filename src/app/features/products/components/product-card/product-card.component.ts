@@ -324,7 +324,7 @@ export class ProductCardComponent {
 
   addToCart(event: Event): void {
     event.stopPropagation();
-    fromProductCard.addToCart.publish({ product: this.product, quantity: 1 });
+    fromProductCard.addedToCart.publish({ product: this.product, quantity: 1 });
   }
 
   toggleWishlist(event: Event): void {

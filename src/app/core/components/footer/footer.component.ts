@@ -144,7 +144,7 @@ import { CommonModule } from '@angular/common';
             <li><span>Event:</span> <code>fromSource.publish()</code></li>
             <li><span>View:</span> <code>views.slice.signal()</code></li>
             <li><span>State:</span> <code>evst().view().state()</code></li>
-            <li><span>Task:</span> <code>task((on) => (...))</code></li>
+            <li><span>Task:</span> <code>evst().task((on, views) => (...))</code></li>
           </ul>
         </div>
       </div>

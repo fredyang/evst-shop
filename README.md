@@ -10,10 +10,10 @@ An e-commerce online shopping application built with **Angular 22** and **[EVST 
 
 | Concept   | Role                                                                                                                                                    | Example in NovaMart                                                  |
 | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------- |
-| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                      | `fromProductCard.addToCart.publish({ product })`                     |
+| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                      | `fromProductCard.addedToCart.publish({ product, quantity: 1 })`      |
 | **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `evst().views` or `view()`.                                        | `readonly cartCount = cartViews.itemCount.signal()`                  |
 | **State** | Handles events via pure state transitions and exposes Views. Created with `evst().view().state()`.                                                      | `evst('cart', initialState).state((on) => ({ ... }))`                |
-| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `task((on) => ...)`.  | `on(fromCheckoutPage.submitOrder, (pipe) => ...)`                    |
+| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `evst().task((on, views) => ...)`. | `on(fromCheckoutPage.orderSubmitted, (pipe) => ...)` |
 
 ---
 
@@ -68,20 +68,20 @@ src/app/
 │       └── toast-container/      # Floating notifications
 ├── features/
 │   ├── products/
-│   │   ├── evst/                 # products.events.ts, state.ts, tasks.ts, bundle.ts
+│   │   ├── evst/                 # products.events.ts, product-interaction.events.ts, products.state.ts
 │   │   ├── components/           # product-card, product-filter, product-detail-modal
 │   │   └── pages/catalog-page/   # Hero banner & catalog grid
 │   ├── cart/
-│   │   ├── evst/                 # cart.events.ts, state.ts, tasks.ts, bundle.ts
+│   │   ├── evst/                 # cart.events.ts, cart.state.ts
 │   │   └── components/           # cart-drawer
 │   ├── wishlist/
-│   │   ├── evst/                 # wishlist.events.ts, state.ts, tasks.ts, bundle.ts
+│   │   ├── evst/                 # wishlist.events.ts, wishlist.state.ts
 │   │   └── components/           # wishlist-drawer
 │   ├── checkout/
-│   │   ├── evst/                 # checkout.events.ts, state.ts, tasks.ts, bundle.ts
+│   │   ├── evst/                 # checkout.events.ts, checkout.state.ts
 │   │   └── pages/                # checkout-page, order-success-page
 │   └── ui/
-│       └── evst/                 # ui.events.ts, state.ts, tasks.ts, bundle.ts
+│       └── evst/                 # ui.events.ts, ui.state.ts
 ├── app.bundle.ts                 # Combines all bundles with bundle(...)
 ├── app.config.ts                 # provideEvstStore() and appBundle.provide()
 ├── app.routes.ts                 # Route definitions with View Transitions
@@ -104,7 +104,7 @@ export class ProductCardComponent {
 
   // Publish Event directly from source:
   addToCart(event: Event): void {
-    fromProductCard.addToCart.publish({ product: this.product, quantity: 1 });
+    fromProductCard.addedToCart.publish({ product: this.product, quantity: 1 });
   }
 }
 ```
@@ -128,18 +128,20 @@ export const cartState = evst('cart', initialState).view(
 Tasks handle effects and map results into outcome events:
 
 ```ts
-export const productsTasks = task((on) => ({
-  loadProducts: on(fromCatalogPage.entered, (pipe, service = inject(ProductsDataService)) =>
-    pipe(
-      switchMap(() =>
-        service.getProducts().pipe(
-          map((products) => fromProductsApi.loadedSuccess({ products })),
-          catchError((err) => of(fromProductsApi.loadedFailure({ errorMsg: err.message }))),
+export const productsState = evst('products', initialState)
+  .state((on) => ({ /* ... */ }))
+  .task((on) => ({
+    loadProducts: on(fromCatalogPage.entered, (pipe, service = inject(ProductsDataService)) =>
+      pipe(
+        switchMap(() =>
+          service.getProducts().pipe(
+            map((products) => fromProductsApi.loadedSuccess({ products })),
+            catchError((err) => of(fromProductsApi.loadedFailure({ errorMsg: err.message }))),
+          ),
         ),
       ),
     ),
-  ),
-}));
+  }));
 ```
 
 ### 4. Zero-Hassle Unit Testing
@@ -147,10 +149,10 @@ export const productsTasks = task((on) => ({
 Every State exposes `.reducer` directly. State transitions can be tested purely without injectors or Store mock setups:
 
 ```ts
-it('adds item to cart on fromProductCard.addToCart', () => {
+it('adds item to cart on fromProductCard.addedToCart', () => {
   const next = cartState.reducer(
     undefined,
-    fromProductCard.addToCart({ product: mockProduct, quantity: 2 }),
+    fromProductCard.addedToCart({ product: mockProduct, quantity: 2 }),
   );
   expect(next.items[0].quantity).toBe(2);
 });

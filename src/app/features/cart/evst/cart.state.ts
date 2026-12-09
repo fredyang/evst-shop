@@ -1,6 +1,12 @@
+import { inject } from '@angular/core';
 import { evst, view } from '@evst/ngrx-store';
+import { of } from 'rxjs';
+import { map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import { CartItem, PromoCode } from '../../../core/models/cart.model';
-import { fromCartDrawer, fromCartStorage, fromCheckout, fromPromoValidation } from './cart.events';
+import { StorageService } from '../../../core/services/storage.service';
+import { fromAppShell } from '../../../app.events';
+import { fromCartDrawer, fromCartStorage, fromPromoValidation } from './cart.events';
+import { fromOrdersApi } from '../../checkout/evst/checkout.events';
 import {
   fromProductCard,
   fromProductDetailsModal,
@@ -12,6 +18,28 @@ interface CartState {
   promo: PromoCode | null;
   promoError: string | null;
 }
+
+const VALID_PROMOS: Record<string, PromoCode> = {
+  SAVE20: {
+    code: 'SAVE20',
+    discountPercent: 20,
+    minSpend: 0,
+    description: '20% off your entire order',
+  },
+  FREESHIP: {
+    code: 'FREESHIP',
+    discountPercent: 0,
+    minSpend: 0,
+    description: 'Free standard shipping',
+  },
+  WELCOME10: {
+    code: 'WELCOME10',
+    discountPercent: 0,
+    discountAmount: 10,
+    minSpend: 40,
+    description: '$10 off orders over $40',
+  },
+};
 
 const initialState: CartState = {
   items: [],
@@ -72,8 +100,8 @@ export const cartState = evst('cart', initialState)
   }))
   .state((on) => ({
     addCartItem: on(
-      fromProductCard.addToCart,
-      fromProductDetailsModal.addToCart,
+      fromProductCard.addedToCart,
+      fromProductDetailsModal.addedToCart,
       fromWishlistDrawer.itemMovedToCart,
       (current, { product, quantity = 1 }) => {
         const existingIndex = current.items.findIndex((i) => i.product.id === product.id);
@@ -91,13 +119,13 @@ export const cartState = evst('cart', initialState)
         };
       },
     ),
-    incrementItemQuantity: on(fromCartDrawer.incrementQuantity, (current, { productId }) => ({
+    incrementItemQuantity: on(fromCartDrawer.quantityIncremented, (current, { productId }) => ({
       ...current,
       items: current.items.map((item) =>
         item.product.id === productId ? { ...item, quantity: item.quantity + 1 } : item,
       ),
     })),
-    decrementItemQuantity: on(fromCartDrawer.decrementQuantity, (current, { productId }) => ({
+    decrementItemQuantity: on(fromCartDrawer.quantityDecremented, (current, { productId }) => ({
       ...current,
       items: current.items
         .map((item) =>
@@ -105,11 +133,11 @@ export const cartState = evst('cart', initialState)
         )
         .filter((item) => item.quantity > 0),
     })),
-    removeCartItem: on(fromCartDrawer.removeItem, (current, { productId }) => ({
+    removeCartItem: on(fromCartDrawer.itemRemoved, (current, { productId }) => ({
       ...current,
       items: current.items.filter((item) => item.product.id !== productId),
     })),
-    clearCart: on(fromCartDrawer.clearCart, fromCheckout.orderCompleted, (current) => ({
+    clearCart: on(fromCartDrawer.cleared, fromOrdersApi.orderPlacedSuccess, (current) => ({
       ...current,
       items: [],
       promo: null,
@@ -128,11 +156,62 @@ export const cartState = evst('cart', initialState)
       ...current,
       promoError: message,
     })),
-    removePromo: on(fromCartDrawer.removePromoCode, (current) => ({
+    removePromo: on(fromCartDrawer.promoCodeRemoved, (current) => ({
       ...current,
       promo: null,
       promoError: null,
     })),
+  }))
+  .task((on, views) => ({
+    restoreFromStorage: on(fromAppShell.initialized, (pipe, storage = inject(StorageService)) =>
+      pipe(map(() => fromCartStorage.loaded({ items: storage.getItem('novamart_cart', []) }))),
+    ),
+
+    validatePromo: on(fromCartDrawer.promoCodeSubmitted, (pipe) =>
+      pipe(
+        switchMap(({ code }) => {
+          const upper = code.trim().toUpperCase();
+          const promo = VALID_PROMOS[upper];
+          if (!promo) {
+            return of(
+              fromPromoValidation.promoRejected({
+                message: `Promo code "${code}" is invalid. Try "SAVE20" or "FREESHIP".`,
+              }),
+            );
+          }
+          return of(fromPromoValidation.promoApplied({ promo }));
+        }),
+      ),
+    ),
+
+    saveToStorage: on(
+      fromProductCard.addedToCart,
+      fromProductDetailsModal.addedToCart,
+      fromWishlistDrawer.itemMovedToCart,
+      fromCartDrawer.quantityIncremented,
+      fromCartDrawer.quantityDecremented,
+      fromCartDrawer.itemRemoved,
+      (pipe, storage = inject(StorageService)) =>
+        pipe(
+          withLatestFrom(views.items.observable()),
+          tap(([, items]) => {
+            storage.setItem('novamart_cart', items);
+          }),
+        ),
+      { dispatch: false },
+    ),
+
+    clearStorage: on(
+      fromCartDrawer.cleared,
+      fromOrdersApi.orderPlacedSuccess,
+      (pipe, storage = inject(StorageService)) =>
+        pipe(
+          tap(() => {
+            storage.removeItem('novamart_cart');
+          }),
+        ),
+      { dispatch: false },
+    ),
   }));
 
 export const cartViews = cartState.views;
