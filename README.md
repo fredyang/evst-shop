@@ -1,71 +1,162 @@
-# NovaMart — E-Commerce Application with Angular & EVST
+# NovaMart — EVST E-Commerce Demo
 
-An e-commerce online shopping application built with **Angular 22** and **[EVST (`@evst/ngrx-store`)](https://github.com/fredyang/evst)**, an event-driven facade for NgRx Store.
-
----
-
-## 🌟 What is EVST?
-
-**EVST** organizes feature code around four clear concepts:
-
-| Concept   | Role                                                                                                                                                                 | Example in NovaMart                                             |
-| :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------- |
-| **Event** | Describes something that happened at an authoritative source. Created with `events()`, published via `.publish()`.                                                   | `fromProductCard.addedToCart.publish({ product, quantity: 1 })` |
-| **View**  | Exposes read-only state to consumers as Angular Signals or Observables. Created with `evst().views` or `view()`.                                                     | `readonly cartCount = cartViews.itemCount.signal()`             |
-| **State** | Handles events via pure state transitions and exposes Views. Created with `evst().view().state()`.                                                                   | `evst('cart', initialState).state((on) => ({ ... }))`           |
-| **Task**  | Handles events, executes asynchronous or imperative side-effects (API, storage, timers), and returns outcome events. Created with `evst().task((on, views) => ...)`. | `on(fromCheckoutPage.orderSubmitted, (pipe) => ...)`            |
+An e-commerce storefront built with **Angular 22**, **[EVST (`@evst/ngrx-store`)](https://github.com/fredyang/evst)**, and **`@evst/eslint-plugin`** to showcase event-first state management over NgRx Store.
 
 ---
 
-## 🚀 Key Features
+## Why EVST?
 
-1. **Product Catalog & Browsing**:
-   - 12 curated products across **Electronics**, **Fashion**, **Home & Living**, and **Wellness & Outdoor**.
-   - Real-time search query filtering with instant reactivity.
-   - Category filtering & badge chips (🔥 On Sale, ✨ New Arrivals, 📦 In Stock).
-   - Price range slider ($30 – $300) and multi-attribute sorting (Featured, Price Low/High, Rating, Popularity).
-   - Quick-view product modal with high-res images, bullet highlights, verified reviews, and quantity selection.
+Traditional NgRx apps often drift into treating Actions as imperative commands (`dispatch(loadProducts())`, `dispatch(showToast())`), spreading boilerplate across separate actions, reducers, selectors, and effects files.
 
-2. **Shopping Cart & Promotions**:
-   - Slide-over cart drawer with animated backdrop blur.
-   - Interactive line items with increment/decrement steppers and removal.
-   - **Free Shipping Progress Tracker**: Visual progress bar toward the $75 free shipping threshold.
-   - **Promo Code Engine**: Try `SAVE20` (20% off), `FREESHIP` (free shipping), or `WELCOME10` ($10 off orders over $40).
-   - Real-time EVST View calculations for subtotal, discount, shipping, tax (8%), and grand total.
-   - LocalStorage synchronization via EVST tasks for cart persistence across refreshes.
+**EVST** is a minimalist, event-driven facade over native NgRx Store built around four concepts:
 
-3. **Wishlist**:
-   - Save favorite products with one click on any card or detail modal.
-   - Live wishlist badge count in the header.
-   - Slide-over wishlist drawer allowing direct "Move to Cart" operations.
+| Concept   | Role                                                                                          | Example in NovaMart                                                      |
+| :-------- | :-------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **Event** | Past-tense fact owned by its source (`events()`), published via `.publish()`.                 | `fromProductCard.addedToCart.publish({ product, quantity: 1 })`          |
+| **View**  | Read-only memoized projection exposed as `.signal()` or `.observable()` (`evst().view()`).    | `readonly cartCount = cartViews.itemCount.signal()`                      |
+| **State** | Named, pure state transitions reacting to events (`evst().state()`).                          | `addCartItem: on(fromProductCard.addedToCart, (current, payload) => ...)` |
+| **Task**  | Async side effects and I/O reacting to events (`evst().task()`).                              | `loadProducts: on(fromCatalogPage.entered, (pipe) => ...)`               |
 
-4. **Multi-Step Checkout & Order Processing**:
-   - 4-step accordion checkout:
-     1. Shipping address (validated)
-     2. Delivery speed selection (Standard, Express, Overnight)
-     3. Payment details (secure simulation)
-     4. Order review and confirmation
-   - Async order submission task with loading spinner and simulated latency.
-   - Order confirmation screen (`/order-success/:id`) with generated order ID, delivery estimate, itemized receipt, and shipping destination.
-   - Automatic cart clearance upon successful order.
-
-5. **Toast Notification System**:
-   - Notification toasts for adding to cart, saving to wishlist, promo code results, and order completion.
-   - Auto-dismissed after a configurable duration via RxJS timer task.
+Two publishing constraints—enforced automatically by `@evst/eslint-plugin`—keep the architecture honest as the app grows:
+- **One event, one publisher:** Each event is published from one call site only, preventing shared command actions.
+- **One fact, one event:** Publishers report a single fact instead of orchestrating command sequences; interested State and Task handlers react independently.
 
 ---
 
-## 🏗️ Architecture & EVST Structure
+## EVST Highlights in This App
 
+### 1. Zero-Store Components (Inversion of Control)
+
+Components never inject `Store`, call `store.dispatch()`, or orchestrate what happens next. They read **Views as Signals** and publish **Events** from their own source:
+
+```ts
+// src/app/features/products/components/product-card/product-card.component.ts
+export class ProductCardComponent {
+  readonly wishlistIds = wishlistViews.itemIds.signal();
+  readonly isInWishlist = computed(() => this.wishlistIds().includes(this.product.id));
+
+  addToCart(event: Event): void {
+    event.stopPropagation();
+    fromProductCard.addedToCart.publish({ product: this.product, quantity: 1 });
+  }
+}
 ```
+
+### 2. Cohesive Feature Definitions (`evst().view().state().task()`)
+
+Each feature defines its generated Views, derived Views, pure State transitions, and RxJS Tasks in a single composable `evst()` chain—eliminating separate reducer, selector, effect, and feature-bundle files:
+
+```ts
+// src/app/features/cart/evst/cart.state.ts
+export const cartState = evst('cart', initialState)
+  .view(({ items, promo }) => ({
+    itemCount: view(items, (all) => all.reduce((acc, curr) => acc + curr.quantity, 0)),
+    subtotal: view(items, (all) =>
+      Number(all.reduce((acc, curr) => acc + curr.product.price * curr.quantity, 0).toFixed(2)),
+    ),
+    // ...discountAmount, shippingFee, taxAmount, grandTotal
+  }))
+  .state((on) => ({
+    addCartItem: on(
+      fromProductCard.addedToCart,
+      fromProductDetailsModal.addedToCart,
+      fromWishlistDrawer.itemMovedToCart,
+      (current, { product, quantity = 1 }) => { /* pure state update */ },
+    ),
+    clearCart: on(fromCartDrawer.cleared, fromOrdersApi.orderPlacedSuccess, (current) => ({
+      ...current,
+      items: [],
+      promo: null,
+      promoError: null,
+    })),
+  }))
+  .task((on, views) => ({
+    saveToStorage: on(
+      fromProductCard.addedToCart,
+      fromProductDetailsModal.addedToCart,
+      fromWishlistDrawer.itemMovedToCart,
+      fromCartDrawer.quantityIncremented,
+      fromCartDrawer.quantityDecremented,
+      fromCartDrawer.itemRemoved,
+      (pipe, storage = inject(StorageService)) =>
+        pipe(
+          withLatestFrom(views.items.observable()),
+          tap(([, items]) => storage.setItem('novamart_cart', items)),
+        ),
+      { dispatch: false },
+    ),
+  }));
+```
+
+All features are registered in one place via `bundle(...)` ([app.bundle.ts](src/app/app.bundle.ts)) and `provideEvstStore()` ([app.config.ts](src/app/app.config.ts)).
+
+### 3. Decoupled Cross-Feature Choreography
+
+Because events are facts rather than commands, multiple features react to the same event independently with zero relay tasks:
+
+- **`fromOrdersApi.orderPlacedSuccess`**: `checkout` records the order, navigates to `/order-success/:id`, and shows a confirmation toast; `cart` independently clears its state and removes persisted `localStorage` data.
+- **`fromWishlistDrawer.itemMovedToCart`**: `wishlist` removes the item; `cart` adds it, persists storage, and notifies the user.
+- **`fromNavbar.cartDrawerOpened` / `wishlistDrawerOpened`**: `cart` and `wishlist` each manage their own `isDrawerOpen` flag, closing automatically when the other drawer opens.
+
+### 4. Clear Boundary Between EVST and Imperative Services
+
+Not everything belongs in NgRx Store. Reusable imperative UI infrastructure—`ToastService`, `Router`, and `StorageService`—stays a plain Angular service called directly from `{ dispatch: false }` Tasks (and local component state like the mobile nav toggle uses a plain Angular `signal()`):
+
+```ts
+// src/app/features/checkout/evst/checkout.state.ts
+onOrderSuccess: on(
+  fromOrdersApi.orderPlacedSuccess,
+  (pipe, router = inject(Router), toast = inject(ToastService)) =>
+    pipe(
+      tap(({ order }) => {
+        router.navigate(['/order-success', order.id]);
+        toast.show(
+          `Order #${order.id} confirmed! Thank you for shopping with us.`,
+          'success',
+          4000,
+        );
+      }),
+    ),
+  { dispatch: false },
+),
+```
+
+### 5. ESLint-Enforced Event Discipline
+
+[eslint.config.mjs](eslint.config.mjs) enables `evst.configs['evst-ngrx']` from `@evst/eslint-plugin`, enforcing:
+- `evst/event-group-source-prefix` (`fromXxx` source naming)
+- `evst/event-publisher-ownership` (one call site per event across components and Tasks)
+- `evst/no-sequential-event-publishes` (one fact, one event)
+- `evst/no-unused-views`, `evst/no-unpublished-events`, `evst/no-unsubscribed-events`
+- `evst/require-task-dispatch-false`
+
+### 6. Pure Unit Testing Without Store Boilerplate
+
+Every `evst()` definition exposes its native NgRx `.reducer`, so state transitions can be tested directly in Vitest without `TestBed` or mock stores:
+
+```ts
+it('should add item to cart on fromProductCard.addedToCart', () => {
+  const next = cartState.reducer(
+    undefined,
+    fromProductCard.addedToCart({ product: mockProduct, quantity: 2 }),
+  );
+  expect(next.items[0].quantity).toBe(2);
+});
+```
+
+---
+
+## Project Structure
+
+```text
 src/app/
 ├── core/
-│   ├── models/                   # TypeScript interfaces (Product, Cart, Order, Toast)
-│   ├── services/                 # Data, Storage, and Checkout services
+│   ├── models/                   # Product, Cart, Order, Toast interfaces
+│   ├── services/                 # ProductsDataService, CheckoutService, StorageService, ToastService
 │   └── components/
-│       ├── navbar/               # Global header with live signal badges & search
-│       ├── footer/               # Footer & trust badges
-│       └── toast-container/      # Floating notifications
+│       ├── navbar/               # Header with live signal badges, search & navbar.events.ts
+│       ├── footer/               # Footer & architecture summary
+│       └── toast-container/      # Signal-driven toast stack backed by ToastService
 ├── features/
 │   ├── products/
 │   │   ├── evst/                 # products.events.ts, product-interaction.events.ts, products.state.ts
@@ -80,107 +171,39 @@ src/app/
 │   └── checkout/
 │       ├── evst/                 # checkout.events.ts, checkout.state.ts
 │       └── pages/                # checkout-page, order-success-page
-├── app.bundle.ts                 # Combines all bundles with bundle(...)
-├── app.config.ts                 # provideEvstStore() and appBundle.provide()
-├── app.routes.ts                 # Route definitions with View Transitions
+├── app.events.ts                 # fromAppShell.initialized
+├── app.bundle.ts                 # bundle(productsState, cartState, wishlistState, checkoutState)
+├── app.config.ts                 # provideEvstStore() + appBundle.provide()
+├── app.routes.ts                 # Routes with View Transitions
 └── app.component.ts              # Root shell layout
 ```
 
 ---
 
-## ⚡ EVST Highlights in this App
+## Storefront Features
 
-### 1. Consumer Components use Signals and Publish
-
-Components do not inject `Store` or dispatch commands manually. They only read **Views as Signals** and publish **Events**:
-
-```ts
-@Component({ ... })
-export class ProductCardComponent {
-  // Read View as an Angular Signal:
-  readonly wishlistIds = wishlistViews.itemIds.signal();
-
-  // Publish Event directly from source:
-  addToCart(event: Event): void {
-    fromProductCard.addedToCart.publish({ product: this.product, quantity: 1 });
-  }
-}
-```
-
-### 2. Derived Views with `.view()`
-
-Derived data like `grandTotal` or `filteredProducts` are memoized selectors exposed as Views:
-
-```ts
-export const cartState = evst('cart', initialState).view(
-  ({ subtotal, discountAmount, shippingFee, taxAmount }) => ({
-    grandTotal: view(subtotal, discountAmount, shippingFee, taxAmount, (sub, disc, ship, tax) =>
-      Math.max(0, sub - disc + ship + tax),
-    ),
-  }),
-);
-```
-
-### 3. Asynchronous Tasks with Outcome Events
-
-Tasks handle effects and map results into outcome events:
-
-```ts
-export const productsState = evst('products', initialState)
-  .state((on) => ({/* ... */}))
-  .task((on) => ({
-    loadProducts: on(fromCatalogPage.entered, (pipe, service = inject(ProductsDataService)) =>
-      pipe(
-        switchMap(() =>
-          service.getProducts().pipe(
-            map((products) => fromProductsApi.loadedSuccess({ products })),
-            catchError((err) => of(fromProductsApi.loadedFailure({ errorMsg: err.message }))),
-          ),
-        ),
-      ),
-    ),
-  }));
-```
-
-### 4. Zero-Hassle Unit Testing
-
-Every State exposes `.reducer` directly. State transitions can be tested purely without injectors or Store mock setups:
-
-```ts
-it('adds item to cart on fromProductCard.addedToCart', () => {
-  const next = cartState.reducer(
-    undefined,
-    fromProductCard.addedToCart({ product: mockProduct, quantity: 2 }),
-  );
-  expect(next.items[0].quantity).toBe(2);
-});
-```
+- **Product Catalog**: 12 products across 4 categories with live search, category tabs, badge filters (Sale, New, In Stock), price slider, sorting, and quick-view modal.
+- **Shopping Cart & Promos**: Slide-over drawer, quantity steppers, free-shipping progress bar ($75 threshold), promo codes (`SAVE20`, `FREESHIP`, `WELCOME10`), derived subtotal/discount/shipping/tax/grand total Views, and `localStorage` persistence.
+- **Wishlist**: One-click save/remove from cards or detail modal, live header badge, and slide-over drawer with "Move to Cart".
+- **Multi-Step Checkout**: 4-step flow (shipping address, delivery speed, payment details, order review) with async order submission and confirmation receipt (`/order-success/:id`).
 
 ---
 
-## 🛠️ Getting Started
-
-### Development Server
+## Getting Started
 
 ```bash
+# Install dependencies
+npm install
+
+# Start development server (http://localhost:4200)
 npm start
-# or: ng serve
-```
 
-Navigate to `http://localhost:4200/`.
+# Run EVST ESLint rules
+npm run lint
 
-### Run Unit Tests
-
-```bash
+# Run Vitest unit tests (5 suites, 17 tests)
 npm test -- --watch=false
-```
 
-All 5 test suites (17 tests) run via Vitest.
-
-### Production Build
-
-```bash
+# Build for production (outputs to dist/evst-shop/)
 npm run build
 ```
-
-Generates production assets in `dist/evst-shop/`.
