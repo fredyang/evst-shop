@@ -27,18 +27,10 @@ import { ProductCategory } from '../../models/product.model';
       <div class="header-container">
         <!-- Logo -->
         <a routerLink="/" class="brand-logo" (click)="onLogoClick()">
-          <div class="logo-mark">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </div>
-          <span class="brand-text">Nova<span>Mart</span></span>
+          <img src="evst-logo.png" alt="EVST logo" class="logo-img" />
+          <span class="brand-text"
+            ><span class="brand-evst">EVST</span><span class="brand-shop">Shop</span></span
+          >
         </a>
 
         <!-- Search Bar -->
@@ -211,26 +203,32 @@ import { ProductCategory } from '../../models/product.model';
         gap: 10px;
         text-decoration: none;
       }
-      .logo-mark {
-        width: 40px;
-        height: 40px;
-        background: linear-gradient(135deg, var(--primary-600) 0%, #7c3aed 100%);
-        color: #ffffff;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 4px 10px -2px rgba(79, 70, 229, 0.4);
+      .logo-img {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.14));
       }
       .brand-text {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
         font-family: var(--font-display);
         font-size: 1.4rem;
+        line-height: 1;
+      }
+      .brand-evst {
         font-weight: 800;
         color: var(--slate-900);
-        letter-spacing: -0.03em;
+        letter-spacing: 0.04em;
       }
-      .brand-text span {
-        color: var(--primary-600);
+      .brand-shop {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, var(--primary-600) 0%, #7c3aed 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       /* Search Bar */

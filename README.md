@@ -1,4 +1,4 @@
-# NovaMart — EVST E-Commerce Demo
+# EVST Shop — Event-First NgRx Demo
 
 An e-commerce storefront built with **Angular 22**, **[EVST (`@evst/ngrx-store`)](https://github.com/fredyang/evst)**, and **`@evst/eslint-plugin`** to showcase event-first state management over NgRx Store.
 
@@ -10,7 +10,7 @@ Traditional NgRx apps often drift into treating Actions as imperative commands (
 
 **EVST** is a minimalist, event-driven facade over native NgRx Store built around four concepts:
 
-| Concept   | Role                                                                                          | Example in NovaMart                                                      |
+| Concept   | Role                                                                                          | Example in EVST Shop                                                     |
 | :-------- | :-------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
 | **Event** | Past-tense fact owned by its source (`events()`), published via `.publish()`.                 | `fromProductCard.addedToCart.publish({ product, quantity: 1 })`          |
 | **View**  | Read-only memoized projection exposed as `.signal()` or `.observable()` (`evst().view()`).    | `readonly cartCount = cartViews.itemCount.signal()`                      |

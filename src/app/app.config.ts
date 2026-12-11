@@ -8,7 +8,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes, withViewTransitions()),
     provideEvstStore({
-      devtools: { name: 'NovaMart E-Commerce Store' },
+      devtools: { name: 'EVST Shop' },
     }),
     appBundle.provide(),
   ],

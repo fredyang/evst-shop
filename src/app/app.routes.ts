@@ -7,17 +7,17 @@ export const routes: Routes = [
   {
     path: '',
     component: CatalogPageComponent,
-    title: 'NovaMart — Modern Curated Lifestyle Store',
+    title: 'EVST Shop — Event-First NgRx Demo',
   },
   {
     path: 'checkout',
     component: CheckoutPageComponent,
-    title: 'Secure Checkout — NovaMart',
+    title: 'Secure Checkout — EVST Shop',
   },
   {
     path: 'order-success/:id',
     component: OrderSuccessPageComponent,
-    title: 'Order Confirmed — NovaMart',
+    title: 'Order Confirmed — EVST Shop',
   },
   {
     path: '**',

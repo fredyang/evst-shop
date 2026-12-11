@@ -15,7 +15,10 @@ import { ProductFilterComponent } from '../../components/product-filter/product-
       <section class="hero-section">
         <div class="hero-container">
           <div class="hero-content">
-            <span class="hero-tag">Curated Collection 2026</span>
+            <span class="hero-tag">
+              <span class="hero-tag-dot" aria-hidden="true"></span>
+              Event-First NgRx Demo
+            </span>
             <h1 class="hero-title">Design-Led Essentials for Everyday Living</h1>
             <p class="hero-subtitle">
               Engineered audio, minimal workwear, artisan home decor, and trail essentials crafted
@@ -38,6 +41,20 @@ import { ProductFilterComponent } from '../../components/product-filter/product-
               </div>
             </div>
           </div>
+
+          <a
+            href="https://code.semanticsworks.com/evst/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hero-brand-card"
+            aria-label="Explore EVST API Documentation"
+          >
+            <img src="evst-logo.png" alt="EVST Logo" class="hero-brand-logo" />
+            <div class="hero-brand-caption">
+              <span class="hero-brand-name">Powered by EVST</span>
+              <span class="hero-brand-sub">Event · View · State · Task</span>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -124,22 +141,90 @@ import { ProductFilterComponent } from '../../components/product-filter/product-
         margin: 0 auto;
         position: relative;
         z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
       }
       .hero-content {
         max-width: 680px;
       }
-      .hero-tag {
-        display: inline-block;
-        background: rgba(99, 102, 241, 0.25);
-        border: 1px solid rgba(165, 180, 252, 0.3);
-        color: #c7d2fe;
-        font-size: 0.8rem;
+      .hero-brand-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 20px 24px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(165, 180, 252, 0.25);
+        backdrop-filter: blur(12px);
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+        flex-shrink: 0;
+      }
+      .hero-brand-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(165, 180, 252, 0.55);
+        box-shadow: 0 12px 30px -8px rgba(99, 102, 241, 0.4);
+      }
+      .hero-brand-logo {
+        width: 112px;
+        height: 112px;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.55));
+      }
+      .hero-brand-caption {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .hero-brand-name {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        color: #ffffff;
+        letter-spacing: 0.02em;
+      }
+      .hero-brand-sub {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #a5b4fc;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        padding: 4px 12px;
+      }
+      @media (max-width: 900px) {
+        .hero-brand-card {
+          display: none;
+        }
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(124, 58, 237, 0.22));
+        border: 1px solid rgba(165, 180, 252, 0.42);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+        color: #e0e7ff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 6px 14px;
         border-radius: 9999px;
-        margin-bottom: 16px;
+        margin-bottom: 18px;
+        backdrop-filter: blur(8px);
+      }
+      .hero-tag-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: #38bdf8;
+        box-shadow: 0 0 8px #38bdf8;
       }
       .hero-title {
         font-family: var(--font-display);

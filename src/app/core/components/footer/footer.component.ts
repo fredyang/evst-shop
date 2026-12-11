@@ -97,16 +97,10 @@ import { CommonModule } from '@angular/common';
       <div class="footer-container main-footer-grid">
         <div class="footer-col brand-col">
           <div class="brand">
-            <div class="logo-mark">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                />
-              </svg>
-            </div>
-            <span class="brand-text">Nova<span>Mart</span></span>
+            <img src="evst-logo.png" alt="EVST logo" class="logo-img" />
+            <span class="brand-text"
+              ><span class="brand-evst">EVST</span><span class="brand-shop">Shop</span></span
+            >
           </div>
           <p class="brand-desc">
             Next-generation lifestyle e-commerce powered by <strong>Angular</strong> and
@@ -152,7 +146,7 @@ import { CommonModule } from '@angular/common';
       <!-- Bottom Bar -->
       <div class="bottom-bar">
         <div class="footer-container bottom-container">
-          <p>&copy; 2026 NovaMart Inc. Built with Angular & EVST.</p>
+          <p>&copy; 2026 EVST Shop. Built with Angular & EVST.</p>
           <div class="tech-tags">
             <span class="tech-tag">&#64;angular/core 22</span>
             <span class="tech-tag">&#64;evst/ngrx-store 0.5.0</span>
@@ -222,24 +216,29 @@ import { CommonModule } from '@angular/common';
         gap: 10px;
         margin-bottom: 16px;
       }
-      .logo-mark {
-        width: 32px;
-        height: 32px;
-        background: var(--primary-600);
-        color: #ffffff;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .logo-img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
       }
       .brand-text {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
         font-family: var(--font-display);
         font-size: 1.3rem;
+        line-height: 1;
+      }
+      .brand-evst {
         font-weight: 800;
         color: #ffffff;
+        letter-spacing: 0.04em;
       }
-      .brand-text span {
-        color: var(--accent-400);
+      .brand-shop {
+        font-weight: 700;
+        color: #a5b4fc;
+        letter-spacing: -0.02em;
       }
       .brand-desc {
         font-size: 0.88rem;
